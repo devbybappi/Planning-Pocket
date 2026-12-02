@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Log in / Sign up -->
+    <string name="auth_welcome_back">আবার স্বাগতম</string>
+    <string name="auth_create_account">আপনার অ্যাকাউন্ট তৈরি করুন</string>
+    <string name="auth_login_subtitle">আপনার টাকা-পয়সার হিসাব চালিয়ে যেতে লগ ইন করুন।</string>
+    <string name="auth_signup_subtitle">এই ডিভাইসে আপনার রেকর্ড আলাদা রাখতে একটি অ্যাকাউন্ট তৈরি করুন।</string>
+    <string name="auth_name">পূর্ণ নাম</string>
+    <string name="auth_email">ইমেইল ঠিকানা</string>
+    <string name="auth_password">পাসওয়ার্ড</string>
+    <string name="auth_confirm_password">পাসওয়ার্ড নিশ্চিত করুন</string>
+    <string name="auth_show">দেখান</string>
+    <string name="auth_hide">লুকান</string>
+    <string name="auth_login">লগ ইন</string>
+    <string name="auth_signup">সাইন আপ</string>
+    <string name="auth_forgot_password">পাসওয়ার্ড ভুলে গেছেন?</string>
+    <string name="auth_or">অথবা</string>
+    <string name="auth_continue_google">Google দিয়ে চালিয়ে যান</string>
+    <string name="auth_no_account">অ্যাকাউন্ট নেই?</string>
+    <string name="auth_have_account">আগে থেকেই অ্যাকাউন্ট আছে?</string>
+    <string name="auth_back">পিছনে</string>
+
+    <!-- Password requirements -->
+    <string name="auth_rule_length">কমপক্ষে ৮টি অক্ষর</string>
+    <string name="auth_rule_upper">একটি বড় হাতের অক্ষর (A–Z)</string>
+    <string name="auth_rule_lower">একটি ছোট হাতের অক্ষর (a–z)</string>
+    <string name="auth_rule_number">একটি সংখ্যা (0–9)</string>
+    <string name="auth_rule_special">একটি বিশেষ চিহ্ন (!@#$…)</string>
+    <string name="auth_passwords_match">পাসওয়ার্ড মিলেছে</string>
+    <string name="auth_passwords_no_match">পাসওয়ার্ড মিলছে না</string>
+
+    <!-- Errors -->
+    <string name="auth_error_name_required">আপনার নাম লিখুন।</string>
+    <string name="auth_error_invalid_email">সঠিক ইমেইল ঠিকানা দিন।</string>
+    <string name="auth_error_disposable_email">অস্থায়ী (টেম্প) ইমেইল ব্যবহার করা যাবে না। আপনার আসল ইমেইল দিন।</string>
+    <string name="auth_error_password_required">আপনার পাসওয়ার্ড লিখুন।</string>
+    <string name="auth_error_invalid_credentials">ইমেইল বা পাসওয়ার্ড ভুল।</string>
+    <string name="auth_error_email_in_use">এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।</string>
+    <string name="auth_error_network">ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="auth_error_unknown">কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="auth_error_not_verified">আপনার ইমেইল এখনও যাচাই হয়নি। ইনবক্স (এবং স্প্যাম ফোল্ডার) দেখুন।</string>
+
+    <!-- Forgot password -->
+    <string name="auth_forgot_title">পাসওয়ার্ড রিসেট করুন</string>
+    <string name="auth_forgot_subtitle">আপনার ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট করার একটি লিংক পাঠাব।</string>
+    <string name="auth_send_reset_link">রিসেট লিংক পাঠান</string>
+    <string name="auth_reset_sent_title">ইনবক্স দেখুন</string>
+    <string name="auth_reset_sent_body">%1$s ইমেইলে অ্যাকাউন্ট থাকলে একটি রিসেট লিংক পাঠানো হয়েছে।</string>
+    <string name="auth_back_to_login">লগ ইনে ফিরে যান</string>
+
+    <!-- Verify email -->
+    <string name="auth_verify_title">ইমেইল যাচাই করুন</string>
+    <string name="auth_verify_body">%1$s ঠিকানার ইনবক্সে যাচাইকরণ লিংকটি খুলুন, তারপর এখানে ফিরে নিচের বাটনে চাপ দিন। লিংক না পেলে স্প্যাম দেখুন অথবা আবার লিংক পাঠানোর অনুরোধ করুন।</string>
+    <string name="auth_error_cancelled">সাইন ইন বাতিল হয়েছে।</string>
+    <string name="auth_verify_done">আমি ইমেইল যাচাই করেছি</string>
+    <string name="auth_verify_resend">আবার পাঠান</string>
+    <string name="auth_verify_resend_in">%1$d সেকেন্ড পরে আবার পাঠানো যাবে</string>
+    <string name="auth_verify_sent">যাচাইকরণ ইমেইল পাঠানো হয়েছে।</string>
+    <string name="auth_use_different_email">অন্য ইমেইল ব্যবহার করুন</string>
+    <string name="account_sign_out">সাইন আউট</string>
+    <string name="auth_error_rate_limit">অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="auth_error_weak_password">নিচের শর্তগুলো পূরণ করে একটি শক্তিশালী পাসওয়ার্ড দিন।</string>
+</resources>

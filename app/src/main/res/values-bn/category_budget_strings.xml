@@ -1,0 +1,20 @@
+<resources>
+    <string name="cb_title">বিভাগের বাজেট</string>
+    <string name="cb_back">আরও পাতায় ফিরুন</string>
+    <string name="cb_help">বিভাগ ও মুদ্রা অনুযায়ী মাসিক সীমা। প্রতি মাসের শুরু থেকে খরচ গণনা হয়। মোট মাসিক বাজেট ও ব্যালেন্স অপরিবর্তিত থাকে।</string>
+    <string name="cb_add">বিভাগের বাজেট নির্ধারণ করুন</string>
+    <string name="cb_empty">এখনও কোনো বিভাগের বাজেট নেই।</string>
+    <string name="cb_spent">%2$s এর মধ্যে %1$s খরচ</string>
+    <string name="cb_remaining">%1$s বাকি</string>
+    <string name="cb_exceeded">বাজেটের চেয়ে %1$s বেশি</string>
+    <string name="cb_under">বাজেটের মধ্যে</string>
+    <string name="cb_near">সীমার কাছাকাছি</string>
+    <string name="cb_at">সীমায় পৌঁছেছে</string>
+    <string name="cb_over">বাজেট অতিক্রম করেছে</string>
+    <string name="cb_threshold">এখানে সতর্কতা দেখানোর সীমা</string>
+    <string name="cb_threshold_value">সতর্কতার সীমা: %1$d%%</string>
+    <string name="cb_replace">সংরক্ষণ করলে এই বিভাগ ও মুদ্রার সীমা আপডেট হবে। সতর্কতা এই পাতায় দেখা যাবে।</string>
+    <string name="cb_remove">বাজেট সরান</string>
+    <string name="cb_remove_help">এই সীমা সরাবেন? লেনদেন অপরিবর্তিত থাকবে।</string>
+    <string name="cb_error">পরিবর্তন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+</resources>

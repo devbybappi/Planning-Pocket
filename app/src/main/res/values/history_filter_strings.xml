@@ -1,0 +1,22 @@
+<resources>
+    <string name="hf_title">Filter &amp; sort</string>
+    <string name="hf_period">Date range</string>
+    <string name="hf_all_dates">All dates</string>
+    <string name="hf_today">Today</string>
+    <string name="hf_week">This week</string>
+    <string name="hf_month">This month</string>
+    <string name="hf_custom">Custom dates</string>
+    <string name="hf_from">From: %1$s</string>
+    <string name="hf_to">Through: %1$s</string>
+    <string name="hf_invalid_dates">The end date must be on or after the start date.</string>
+    <string name="hf_currency">Currency</string>
+    <string name="hf_all_currencies">All currencies</string>
+    <string name="hf_category">Category</string>
+    <string name="hf_all_categories">All categories</string>
+    <string name="hf_sort">Date order</string>
+    <string name="hf_newest">Newest first</string>
+    <string name="hf_oldest">Oldest first</string>
+    <string name="hf_reset">Reset filters</string>
+    <string name="hf_apply">Apply</string>
+    <string name="hf_count">%1$d transactions</string>
+</resources>

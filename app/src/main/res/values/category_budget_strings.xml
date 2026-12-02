@@ -1,0 +1,20 @@
+<resources>
+    <string name="cb_title">Category budgets</string>
+    <string name="cb_back">Back to More</string>
+    <string name="cb_help">Recurring monthly limits by category and currency. Spending resets each calendar month. These limits do not change your overall monthly budget or balance.</string>
+    <string name="cb_add">Set category budget</string>
+    <string name="cb_empty">No category budgets yet.</string>
+    <string name="cb_spent">%1$s spent of %2$s</string>
+    <string name="cb_remaining">%1$s remaining</string>
+    <string name="cb_exceeded">%1$s over budget</string>
+    <string name="cb_under">Under budget</string>
+    <string name="cb_near">Near limit</string>
+    <string name="cb_at">At limit</string>
+    <string name="cb_over">Over budget</string>
+    <string name="cb_threshold">Show a warning here at</string>
+    <string name="cb_threshold_value">Warning threshold: %1$d%%</string>
+    <string name="cb_replace">Saving updates the limit for this category and currency. Warnings appear on this screen.</string>
+    <string name="cb_remove">Remove budget</string>
+    <string name="cb_remove_help">Remove this limit? Your transactions stay unchanged.</string>
+    <string name="cb_error">Could not save the change. Please try again.</string>
+</resources>

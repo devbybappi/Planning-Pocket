@@ -1,0 +1,22 @@
+<resources>
+    <string name="hf_title">ফিল্টার ও সাজানো</string>
+    <string name="hf_period">তারিখের সীমা</string>
+    <string name="hf_all_dates">সব তারিখ</string>
+    <string name="hf_today">আজ</string>
+    <string name="hf_week">এই সপ্তাহ</string>
+    <string name="hf_month">এই মাস</string>
+    <string name="hf_custom">নিজস্ব তারিখ</string>
+    <string name="hf_from">শুরু: %1$s</string>
+    <string name="hf_to">শেষ: %1$s</string>
+    <string name="hf_invalid_dates">শেষ তারিখ শুরুর তারিখের সমান বা পরে হতে হবে।</string>
+    <string name="hf_currency">মুদ্রা</string>
+    <string name="hf_all_currencies">সব মুদ্রা</string>
+    <string name="hf_category">বিভাগ</string>
+    <string name="hf_all_categories">সব বিভাগ</string>
+    <string name="hf_sort">তারিখ অনুযায়ী সাজান</string>
+    <string name="hf_newest">নতুন আগে</string>
+    <string name="hf_oldest">পুরোনো আগে</string>
+    <string name="hf_reset">ফিল্টার মুছুন</string>
+    <string name="hf_apply">প্রয়োগ করুন</string>
+    <string name="hf_count">%1$dটি লেনদেন</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Log in / Sign up -->
+    <string name="auth_welcome_back">Welcome back</string>
+    <string name="auth_create_account">Create your account</string>
+    <string name="auth_login_subtitle">Log in to continue managing your money.</string>
+    <string name="auth_signup_subtitle">Create an account to keep your records separate on this device.</string>
+    <string name="auth_name">Full name</string>
+    <string name="auth_email">Email address</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_show">Show</string>
+    <string name="auth_hide">Hide</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_signup">Sign up</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_or">or</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_no_account">Don\'t have an account?</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_back">Back</string>
+
+    <!-- Password requirements -->
+    <string name="auth_rule_length">At least 8 characters</string>
+    <string name="auth_rule_upper">An uppercase letter (A–Z)</string>
+    <string name="auth_rule_lower">A lowercase letter (a–z)</string>
+    <string name="auth_rule_number">A number (0–9)</string>
+    <string name="auth_rule_special">A special character (!@#$…)</string>
+    <string name="auth_passwords_match">Passwords match</string>
+    <string name="auth_passwords_no_match">Passwords don\'t match</string>
+
+    <!-- Errors -->
+    <string name="auth_error_name_required">Please enter your name.</string>
+    <string name="auth_error_invalid_email">Enter a valid email address.</string>
+    <string name="auth_error_disposable_email">Temporary email addresses can\'t be used. Please use your real email.</string>
+    <string name="auth_error_password_required">Enter your password.</string>
+    <string name="auth_error_invalid_credentials">Incorrect email or password.</string>
+    <string name="auth_error_email_in_use">An account with this email already exists.</string>
+    <string name="auth_error_network">Check your internet connection and try again.</string>
+    <string name="auth_error_unknown">Something went wrong. Please try again.</string>
+    <string name="auth_error_not_verified">Your email isn\'t verified yet. Check your inbox (and spam folder).</string>
+
+    <!-- Forgot password -->
+    <string name="auth_forgot_title">Reset your password</string>
+    <string name="auth_forgot_subtitle">Enter your email and we\'ll send you a link to reset your password.</string>
+    <string name="auth_send_reset_link">Send reset link</string>
+    <string name="auth_reset_sent_title">Check your inbox</string>
+    <string name="auth_reset_sent_body">If an account exists for %1$s, a reset link is on its way.</string>
+    <string name="auth_back_to_login">Back to log in</string>
+
+    <!-- Verify email -->
+    <string name="auth_verify_title">Verify your email</string>
+    <string name="auth_verify_body">Open the verification link in the inbox for %1$s, then return and tap the button below. If you cannot find it, check spam or request another link.</string>
+    <string name="auth_error_cancelled">Sign-in cancelled.</string>
+    <string name="auth_verify_done">I\'ve verified my email</string>
+    <string name="auth_verify_resend">Resend email</string>
+    <string name="auth_verify_resend_in">Resend in %1$ds</string>
+    <string name="auth_verify_sent">Verification email sent.</string>
+    <string name="auth_use_different_email">Use a different email</string>
+    <string name="auth_error_rate_limit">Too many attempts. Please wait a few minutes before trying again.</string>
+    <string name="auth_error_weak_password">Choose a stronger password that meets the requirements below.</string>
+</resources>

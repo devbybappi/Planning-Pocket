@@ -1,0 +1,24 @@
+<resources>
+    <string name="rem_title">রিমাইন্ডার</string>
+    <string name="rem_help">বিল, সঞ্চয় ও হিসাব দেখার সময় ঠিক করুন। ব্যাটারি বাঁচাতে Android বিজ্ঞপ্তি দেরিতে দেখাতে পারে। সময় ফোনের স্থানীয় সময় অঞ্চল অনুযায়ী।</string>
+    <string name="rem_permission_help">বিজ্ঞপ্তি বন্ধ আছে। রিমাইন্ডার সংরক্ষিত থাকবে, তবে বিজ্ঞপ্তি চালু না করলে জানাতে পারবে না।</string>
+    <string name="rem_enable_notifications">বিজ্ঞপ্তি চালু করুন</string>
+    <string name="rem_notification_settings">বিজ্ঞপ্তির সেটিংস</string>
+    <string name="rem_add">রিমাইন্ডার যোগ করুন</string>
+    <string name="rem_empty">এখনও কোনো রিমাইন্ডার নেই।</string>
+    <string name="rem_name">রিমাইন্ডারের শিরোনাম</string>
+    <string name="rem_description">বিবরণ (ঐচ্ছিক)</string>
+    <string name="rem_date">তারিখ বেছে নিন</string>
+    <string name="rem_time">সময় বেছে নিন</string>
+    <string name="rem_once">একবার</string>
+    <string name="rem_daily">প্রতিদিন</string>
+    <string name="rem_weekly">প্রতি সপ্তাহে</string>
+    <string name="rem_active">চালু</string>
+    <string name="rem_inactive">বন্ধ বা সম্পন্ন</string>
+    <string name="rem_pause">বন্ধ করুন</string>
+    <string name="rem_delete">মুছুন</string>
+    <string name="rem_delete_title">রিমাইন্ডার মুছবেন?</string>
+    <string name="rem_delete_help">রিমাইন্ডার মুছে বিজ্ঞপ্তি বাতিল করবেন? আর্থিক তথ্য অপরিবর্তিত থাকবে।</string>
+    <string name="rem_validation">সর্বোচ্চ ১০০ অক্ষরের শিরোনাম, ১,০০০ অক্ষরের বিবরণ ও চালু রিমাইন্ডারের জন্য ভবিষ্যতের সময় দিন।</string>
+    <string name="rem_error">রিমাইন্ডার আপডেট করা যায়নি। আবার চেষ্টা করুন।</string>
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="cat_title">Categories</string>
+    <string name="cat_help">Organize income and expenses with your own categories. Renaming a category updates its label wherever it is used.</string>
+    <string name="cat_expense">Expense</string>
+    <string name="cat_income">Income</string>
+    <string name="cat_add">Add category</string>
+    <string name="cat_rename">Rename</string>
+    <string name="cat_name">Category name</string>
+    <string name="cat_invalid">Enter a name between 1 and 40 characters.</string>
+    <string name="cat_duplicate">A category with this name already exists for this type.</string>
+    <string name="cat_default">Built-in category</string>
+    <string name="cat_in_use">This category is used by transactions or budgets. Remove those links before deleting it.</string>
+    <string name="cat_missing">This category no longer exists.</string>
+    <string name="cat_error">Could not save the change. Please try again.</string>
+    <string name="cat_delete_title">Delete category?</string>
+    <string name="cat_delete_help">Only unused custom categories can be deleted. Existing transactions and budgets stay unchanged.</string>
+</resources>

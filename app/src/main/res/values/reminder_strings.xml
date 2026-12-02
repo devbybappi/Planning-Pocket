@@ -1,0 +1,24 @@
+<resources>
+    <string name="rem_title">Reminders</string>
+    <string name="rem_help">Plan bill payments, savings, and reviews. Android may delay notifications to save battery. Times use your phone’s local time zone.</string>
+    <string name="rem_permission_help">Notifications are off. Reminders are saved, but cannot notify you until notifications are enabled.</string>
+    <string name="rem_enable_notifications">Enable notifications</string>
+    <string name="rem_notification_settings">Notification settings</string>
+    <string name="rem_add">Add reminder</string>
+    <string name="rem_empty">No reminders yet.</string>
+    <string name="rem_name">Reminder title</string>
+    <string name="rem_description">Description (optional)</string>
+    <string name="rem_date">Choose date</string>
+    <string name="rem_time">Choose time</string>
+    <string name="rem_once">Once</string>
+    <string name="rem_daily">Daily</string>
+    <string name="rem_weekly">Weekly</string>
+    <string name="rem_active">Enabled</string>
+    <string name="rem_inactive">Paused or completed</string>
+    <string name="rem_pause">Pause</string>
+    <string name="rem_delete">Delete</string>
+    <string name="rem_delete_title">Delete reminder?</string>
+    <string name="rem_delete_help">Delete this reminder and cancel its notification? Your financial records stay unchanged.</string>
+    <string name="rem_validation">Enter a title (up to 100 characters), a description of up to 1,000 characters, and a future time for an enabled reminder.</string>
+    <string name="rem_error">Could not update reminders. Please try again.</string>
+</resources>

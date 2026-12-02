@@ -1,0 +1,17 @@
+<resources>
+    <string name="cat_title">বিভাগসমূহ</string>
+    <string name="cat_help">নিজের বিভাগ দিয়ে আয় ও খরচ সাজান। নাম বদলালে যেখানে বিভাগটি ব্যবহার হয়েছে সেখানেও নতুন নাম দেখা যাবে।</string>
+    <string name="cat_expense">খরচ</string>
+    <string name="cat_income">আয়</string>
+    <string name="cat_add">বিভাগ যোগ করুন</string>
+    <string name="cat_rename">নাম বদলান</string>
+    <string name="cat_name">বিভাগের নাম</string>
+    <string name="cat_invalid">১ থেকে ৪০ অক্ষরের নাম দিন।</string>
+    <string name="cat_duplicate">এই ধরনের একই নামের বিভাগ আগে থেকেই আছে।</string>
+    <string name="cat_default">অন্তর্ভুক্ত বিভাগ</string>
+    <string name="cat_in_use">এই বিভাগ লেনদেন বা বাজেটে ব্যবহার হচ্ছে। মুছতে হলে আগে সেই সংযোগ সরান।</string>
+    <string name="cat_missing">বিভাগটি আর নেই।</string>
+    <string name="cat_error">পরিবর্তন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="cat_delete_title">বিভাগ মুছবেন?</string>
+    <string name="cat_delete_help">শুধু অব্যবহৃত নিজস্ব বিভাগ মুছতে পারবেন। লেনদেন ও বাজেট অপরিবর্তিত থাকবে।</string>
+</resources>

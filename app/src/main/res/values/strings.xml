@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name" translatable="false">Planning Pocket</string>
+    <string name="import_title">Restore backup</string>
+    <string name="import_help">Add records from a Planning Pocket JSON backup (up to 10 MB). Existing records and your settings stay unchanged.</string>
+    <string name="import_choose">Choose JSON backup</string>
+    <string name="import_restore">Restore</string>
+    <string name="import_preview">This backup contains %1$d records. Restore adds new records and skips IDs already on this phone. Your appearance and default currency stay unchanged. Enabled reminders can notify you after restoring.</string>
+    <string name="import_success">Restore complete: %1$d added, %2$d already present.</string>
+    <string name="import_error">Cannot restore this backup. Check that it is a valid Planning Pocket JSON backup with compatible categories. No records were changed.</string>
+    <string name="account_sign_out">Sign out</string>
+</resources>
