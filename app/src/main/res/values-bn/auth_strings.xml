@@ -50,10 +50,10 @@
 
     <!-- Verify email -->
     <string name="auth_verify_title">ইমেইল যাচাই করুন</string>
-    <string name="auth_verify_body">%1$s ঠিকানার ইনবক্সে যাচাইকরণ লিংকটি খুলুন, তারপর এখানে ফিরে নিচের বাটনে চাপ দিন। লিংক না পেলে স্প্যাম দেখুন অথবা আবার লিংক পাঠানোর অনুরোধ করুন।</string>
+    <string name="auth_verify_body">আপনার অ্যাকাউন্টে প্রবেশের আগে ইমেইল যাচাই করুন। %1$s ঠিকানার ইনবক্সে যাচাইকরণ লিংকটি খুলুন, তারপর এখানে ফিরে নিচের বাটনে চাপ দিন। লিংক না পেলে স্প্যাম দেখুন অথবা আবার লিংক পাঠানোর অনুরোধ করুন।</string>
     <string name="auth_error_cancelled">সাইন ইন বাতিল হয়েছে।</string>
     <string name="auth_verify_done">আমি ইমেইল যাচাই করেছি</string>
-    <string name="auth_verify_resend">আবার পাঠান</string>
+    <string name="auth_verify_resend">যাচাইকরণ ইমেইল আবার পাঠান</string>
     <string name="auth_verify_resend_in">%1$d সেকেন্ড পরে আবার পাঠানো যাবে</string>
     <string name="auth_verify_sent">যাচাইকরণ ইমেইল পাঠানো হয়েছে।</string>
     <string name="auth_use_different_email">অন্য ইমেইল ব্যবহার করুন</string>

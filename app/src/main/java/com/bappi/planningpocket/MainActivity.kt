@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             PlanningPocketTheme(darkTheme = dark) {
-                PlanningPocketNavHost()
+                PlanningPocketNavHost(verifiedSession = session != null)
             }
             }
         }

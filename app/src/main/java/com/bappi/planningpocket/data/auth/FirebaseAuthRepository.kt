@@ -28,8 +28,8 @@ class FirebaseAuthRepository(
         val result = operation {
             val user = requireNotNull(auth.createUserWithEmailAndPassword(email.trim(), password).awaitResult().user)
             accountCreated = true
-            user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).awaitResult()
             user.sendEmailVerification().awaitResult()
+            user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).awaitResult()
         }
         // Account creation cannot be rolled back by a later profile/email failure.
         // Let the UI recover through verification instead of attempting duplicate signup.
@@ -56,8 +56,11 @@ class FirebaseAuthRepository(
 
     override suspend fun refreshVerificationStatus(): Boolean? {
         val user = auth.currentUser ?: return false
-        return when (operation { user.reload().awaitResult() }) {
-            AuthResult.Success -> auth.currentUser?.isEmailVerified == true
+        return when (operation {
+            user.reload().awaitResult()
+            if (user.isEmailVerified) user.getIdToken(true).awaitResult()
+        }) {
+            AuthResult.Success -> auth.currentUser?.let { it.uid == user.uid && it.isEmailVerified } == true
             is AuthResult.Failure -> null
         }
     }

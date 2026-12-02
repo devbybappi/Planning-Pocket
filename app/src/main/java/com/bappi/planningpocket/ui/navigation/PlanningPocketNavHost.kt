@@ -34,6 +34,7 @@ object Routes {
 
 @Composable
 fun PlanningPocketNavHost(
+    verifiedSession: Boolean,
     navController: NavHostController = rememberNavController(),
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -51,7 +52,7 @@ fun PlanningPocketNavHost(
                     val user = AuthProvider.repository.currentUser
                     val destination =
                         when {
-                            user?.isEmailVerified == true -> Routes.HOME
+                            verifiedSession -> Routes.HOME
                             user != null -> Routes.VERIFY_EMAIL
                             onboarding.getBoolean("seen", false) -> Routes.AUTH
                             else -> Routes.ONBOARDING
@@ -61,6 +62,11 @@ fun PlanningPocketNavHost(
                     }
                 }
             )
+        }
+
+        if (verifiedSession) {
+            protectedRoutes(navController)
+            return@NavHost
         }
 
         composable(Routes.ONBOARDING) {
@@ -76,11 +82,7 @@ fun PlanningPocketNavHost(
 
         composable(Routes.AUTH) {
             AuthScreen(
-                onAuthenticated = {
-                    navController.navigate(Routes.HOME) {
-                        popUpTo(Routes.AUTH) { inclusive = true }
-                    }
-                },
+                onAuthenticated = { /* The verified session opens the protected graph. */ },
                 onNeedsEmailVerification = {
                     navController.navigate(Routes.VERIFY_EMAIL) {
                         popUpTo(Routes.AUTH) { inclusive = true }
@@ -96,11 +98,7 @@ fun PlanningPocketNavHost(
 
         composable(Routes.VERIFY_EMAIL) {
             VerifyEmailScreen(
-                onVerified = {
-                    navController.navigate(Routes.HOME) {
-                        popUpTo(Routes.VERIFY_EMAIL) { inclusive = true }
-                    }
-                },
+                onVerified = { /* The verified session opens the protected graph. */ },
                 onUseDifferentEmail = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(Routes.VERIFY_EMAIL) { inclusive = true }
@@ -109,57 +107,52 @@ fun PlanningPocketNavHost(
             )
         }
 
-        composable(Routes.HOME) {
-            MainScreen(
-                onHistoryClick = { navController.navigate(Routes.TRANSACTION_HISTORY) },
-                onTransactionClick = { id -> navController.navigate("${Routes.TRANSACTION_DETAIL}/$id") },
-                onAddTransaction = { type ->
-                    navController.navigate("${Routes.ADD_TRANSACTION}/${type.name}") {
-                        launchSingleTop = true
-                    }
-                },
-            )
-        }
-
-        composable(Routes.TRANSACTION_HISTORY) {
-            TransactionHistoryScreen(
-                onBack = { navController.popBackStack() },
-                onOpen = { id -> navController.navigate("${Routes.TRANSACTION_DETAIL}/$id") },
-            )
-        }
-        composable(
-            route = "${Routes.TRANSACTION_DETAIL}/{transactionId}",
-            arguments = listOf(navArgument("transactionId") { type = NavType.StringType }),
-        ) {
-            TransactionDetailScreen(
-                onBack = { navController.popBackStack() },
-                onEdit = { id, type ->
-                    navController.navigate("${Routes.EDIT_TRANSACTION}/${type.name}/$id")
-                },
-            )
-        }
-        composable(
-            route = "${Routes.EDIT_TRANSACTION}/{$TransactionTypeArgument}/{transactionId}",
-            arguments = listOf(
-                navArgument(TransactionTypeArgument) { type = NavType.StringType },
-                navArgument("transactionId") { type = NavType.StringType },
-            ),
-        ) {
-            TransactionFormScreen(onClosed = { navController.popBackStack() })
-        }
-        composable(
-            route = "${Routes.ADD_TRANSACTION}/{$TransactionTypeArgument}",
-            arguments = listOf(navArgument(TransactionTypeArgument) { type = NavType.StringType }),
-        ) {
-            TransactionFormScreen(onClosed = { navController.popBackStack() })
-        }
     }
 }
 
-// ---------------------------------------------------------------------------
-// TODO (later):
-//  - Remember that onboarding was already seen (DataStore flag) so returning,
-//    signed-out users go straight to login.
-//  - With Firebase, AuthProvider.repository.currentUser survives restarts, so
-//    signed-in users will skip everything and land on Home automatically.
-// ---------------------------------------------------------------------------
+private fun androidx.navigation.NavGraphBuilder.protectedRoutes(navController: NavHostController) {
+    composable(Routes.HOME) {
+        MainScreen(
+            onHistoryClick = { navController.navigate(Routes.TRANSACTION_HISTORY) },
+            onTransactionClick = { id -> navController.navigate("${Routes.TRANSACTION_DETAIL}/$id") },
+            onAddTransaction = { type ->
+                navController.navigate("${Routes.ADD_TRANSACTION}/${type.name}") {
+                    launchSingleTop = true
+                }
+            },
+        )
+    }
+
+    composable(Routes.TRANSACTION_HISTORY) {
+        TransactionHistoryScreen(
+            onBack = { navController.popBackStack() },
+            onOpen = { id -> navController.navigate("${Routes.TRANSACTION_DETAIL}/$id") },
+        )
+    }
+    composable(
+        route = "${Routes.TRANSACTION_DETAIL}/{transactionId}",
+        arguments = listOf(navArgument("transactionId") { type = NavType.StringType }),
+    ) {
+        TransactionDetailScreen(
+            onBack = { navController.popBackStack() },
+            onEdit = { id, type ->
+                navController.navigate("${Routes.EDIT_TRANSACTION}/${type.name}/$id")
+            },
+        )
+    }
+    composable(
+        route = "${Routes.EDIT_TRANSACTION}/{$TransactionTypeArgument}/{transactionId}",
+        arguments = listOf(
+            navArgument(TransactionTypeArgument) { type = NavType.StringType },
+            navArgument("transactionId") { type = NavType.StringType },
+        ),
+    ) {
+        TransactionFormScreen(onClosed = { navController.popBackStack() })
+    }
+    composable(
+        route = "${Routes.ADD_TRANSACTION}/{$TransactionTypeArgument}",
+        arguments = listOf(navArgument(TransactionTypeArgument) { type = NavType.StringType }),
+    ) {
+        TransactionFormScreen(onClosed = { navController.popBackStack() })
+    }
+}

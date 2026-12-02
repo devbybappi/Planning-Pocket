@@ -88,12 +88,12 @@ class VerifyEmailViewModel(
         }
     }
 
-    fun checkVerified() {
+    fun checkVerified(manual: Boolean = true) {
         if (_state.value.isChecking) return
         viewModelScope.launch {
             _state.update { it.copy(isChecking = true, showNotVerified = false, checkFailed = false, justResent = false) }
             val isVerified = repository.refreshVerificationStatus()
-            _state.update { it.copy(isChecking = false, showNotVerified = isVerified == false, checkFailed = isVerified == null) }
+            _state.update { it.copy(isChecking = false, showNotVerified = manual && isVerified == false, checkFailed = isVerified == null) }
             if (isVerified == true) _verified.send(Unit)
         }
     }
@@ -122,6 +122,14 @@ fun VerifyEmailScreen(
 ) {
     val state by viewModel.state.collectAsState()
 
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(owner, viewModel) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) viewModel.checkVerified(manual = false)
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer) }
+    }
     LaunchedEffect(Unit) {
         viewModel.verified.collect { onVerified() }
     }
@@ -192,7 +200,7 @@ fun VerifyEmailScreen(
             }
 
             Button(
-                onClick = viewModel::checkVerified,
+                onClick = { viewModel.checkVerified() },
                 enabled = !state.isChecking,
                 modifier = Modifier
                     .fillMaxWidth()

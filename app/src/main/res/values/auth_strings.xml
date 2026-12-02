@@ -50,10 +50,10 @@
 
     <!-- Verify email -->
     <string name="auth_verify_title">Verify your email</string>
-    <string name="auth_verify_body">Open the verification link in the inbox for %1$s, then return and tap the button below. If you cannot find it, check spam or request another link.</string>
+    <string name="auth_verify_body">Please verify your email before accessing your account. Open the verification link in the inbox for %1$s, then return to Planning Pocket. If you cannot find it, check spam or request another link.</string>
     <string name="auth_error_cancelled">Sign-in cancelled.</string>
     <string name="auth_verify_done">I\'ve verified my email</string>
-    <string name="auth_verify_resend">Resend email</string>
+    <string name="auth_verify_resend">Resend Verification Email</string>
     <string name="auth_verify_resend_in">Resend in %1$ds</string>
     <string name="auth_verify_sent">Verification email sent.</string>
     <string name="auth_use_different_email">Use a different email</string>

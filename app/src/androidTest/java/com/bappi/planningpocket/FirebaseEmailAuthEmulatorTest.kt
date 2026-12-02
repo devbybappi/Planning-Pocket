@@ -34,19 +34,29 @@ class FirebaseEmailAuthEmulatorTest {
         val repository = FirebaseAuthRepository(auth) { error("Google UI is outside this test") }
         val email = "planningpocket-${UUID.randomUUID()}@example.test"
         val password = "TestPassword1!"
+        fun verificationCodes(): List<String> {
+            val response = URL("http://127.0.0.1:9099/emulator/v1/projects/demo-planning-pocket/oobCodes").readText()
+            val codes = JSONObject(response).getJSONArray("oobCodes")
+            return (0 until codes.length()).map { codes.getJSONObject(it) }
+                .filter { it.getString("email") == email && it.getString("requestType") == "VERIFY_EMAIL" }
+                .map { it.getString("oobCode") }
+        }
         try {
             assertEquals(AuthResult.Failure(AuthError.WEAK_PASSWORD), repository.signUp("Local Test", email, "123"))
             assertEquals(AuthResult.Success, repository.signUp("Local Test", email, password))
+            val signupLink = verificationCodes().single()
             assertEquals(false, repository.currentUser?.isEmailVerified)
             assertEquals(false, repository.refreshVerificationStatus())
             assertEquals(AuthResult.Failure(AuthError.EMAIL_IN_USE), repository.signUp("Again", email, password))
-            val response = URL("http://127.0.0.1:9099/emulator/v1/projects/demo-planning-pocket/oobCodes").readText()
-            val codes = JSONObject(response).getJSONArray("oobCodes")
-            val code = (0 until codes.length()).map { codes.getJSONObject(it) }
-                .first { it.getString("email") == email && it.getString("requestType") == "VERIFY_EMAIL" }
-                .getString("oobCode")
+            repository.signOut()
+            assertEquals(AuthResult.Success, repository.logIn(email, password))
+            assertEquals(false, repository.refreshVerificationStatus())
+            assertEquals(AuthResult.Success, repository.resendVerificationEmail())
+            val code = verificationCodes().last()
+            assertNotEquals(signupLink, code)
             Tasks.await(auth.applyActionCode(code))
             assertEquals(true, repository.refreshVerificationStatus())
+            assertEquals(true, Tasks.await(auth.currentUser!!.getIdToken(false)).claims["email_verified"])
             repository.signOut()
             assertNull(repository.currentUser)
             assertEquals(AuthResult.Failure(AuthError.INVALID_CREDENTIALS), repository.logIn(email, "wrong"))
