@@ -5,7 +5,7 @@
 1. Register with an inbox you can access; confirm password validation. Open the Firebase verification email link, then return to the app and confirm verification. Google sign-in is also available.
 2. On Home, set a monthly budget and add one income and one expense in the same currency. Check balance, spending breakdown and budget progress.
 3. Open transaction history; search, filter, edit and delete the demo transaction. Check Calendar for dated transactions.
-4. Create a goal and record a contribution. Contributions track goal progress only and do not change the available balance.
+4. Create a goal and record a contribution. Check that the available balance decreases by the contribution and monthly spending stays unchanged.
 5. Create and edit a note. In More, demonstrate theme, currency, category budgets, categories and reminders.
 6. Export a JSON backup for full local records or CSV for transactions. Keep backups private.
 

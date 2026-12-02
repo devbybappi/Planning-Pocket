@@ -43,7 +43,7 @@
     <string name="home_good_afternoon">শুভ অপরাহ্ণ, %1$s</string>
     <string name="home_good_evening">শুভ সন্ধ্যা, %1$s</string>
     <string name="home_overview">আপনার আর্থিক সারসংক্ষেপ</string>
-    <string name="home_total_balance">মোট ব্যালেন্স</string>
+    <string name="home_total_balance">উপলভ্য ব্যালেন্স</string>
     <string name="home_income">আয়</string>
     <string name="home_expenses">খরচ</string>
     <string name="home_monthly_budget">মাসিক বাজেট</string>
@@ -106,10 +106,10 @@
     <string name="goal_contribute">সঞ্চয় যোগ করুন</string>
     <string name="goal_encouragement">এগিয়ে চলুন!</string>
     <string name="goal_encouragement_body">প্রতিটি ছোট সঞ্চয় আপনাকে স্বপ্নের কাছে নিয়ে যায়।</string>
-    <string name="goal_allocation_info">এটি লক্ষ্যের অগ্রগতি ট্র্যাক করে। আপনার ব্যালেন্স অপরিবর্তিত থাকবে।</string>
+    <string name="goal_allocation_info">এই টাকা আপনার উপলভ্য ব্যালেন্স থেকে লক্ষ্যে সরিয়ে রাখা হবে।</string>
     <string name="goal_contribution_amount">সঞ্চয় (%1$s)</string>
     <string name="goal_save">সংরক্ষণ করুন</string>
-    <string name="goal_delete_confirm">%1$s ও এর সঞ্চয়ের অগ্রগতি মুছে ফেলবেন? আপনার ব্যালেন্স বদলাবে না।</string>
+    <string name="goal_delete_confirm">%1$s মুছে ফেলবেন? এই লক্ষ্যে সরিয়ে রাখা টাকা উপলভ্য ব্যালেন্সে ফিরবে।</string>
     <string name="goal_name">লক্ষ্যের নাম</string>
     <string name="goal_target_amount">লক্ষ্যমাত্রার পরিমাণ</string>
     <string name="goal_target_date">লক্ষ্যের তারিখ দিন (ঐচ্ছিক)</string>
@@ -155,4 +155,8 @@
     <string name="export_csv">CSV-তে লেনদেন রপ্তানি</string>
     <string name="export_success">রপ্তানি সফলভাবে সংরক্ষিত হয়েছে।</string>
     <string name="export_error">রপ্তানি শেষ করা যায়নি। ফাইলটি অসম্পূর্ণ হতে পারে। আবার চেষ্টা করুন।</string>
+    <string name="goal_unavailable_funds">এই মুদ্রায় পর্যাপ্ত ব্যালেন্স নেই অথবা অবদানের সীমা পূর্ণ হয়েছে।</string>
+    <string name="monthly_limit_title">মাসিক বাজেট ছাড়িয়েছে</string>
+    <string name="monthly_limit_message">খরচ সংরক্ষিত হয়েছে। এই মাসে বাজেটের চেয়ে %1$s বেশি খরচ হয়েছে।</string>
+    <string name="goal_reserved_total">লক্ষ্যের জন্য সংরক্ষিত: %1$s</string>
 </resources>

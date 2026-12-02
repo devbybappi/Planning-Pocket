@@ -15,4 +15,5 @@ data class GoalEntity(
     val iconKey: String,
     val createdAt: Long,
     val updatedAt: Long,
+    @androidx.room.ColumnInfo(defaultValue = "0") val reservedMinor: Long = 0,
 )

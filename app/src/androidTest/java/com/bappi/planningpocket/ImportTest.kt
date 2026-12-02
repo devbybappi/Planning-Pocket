@@ -1,5 +1,6 @@
 package com.bappi.planningpocket
 
+import kotlinx.coroutines.flow.first
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -53,6 +54,7 @@ class ImportTest {
             assertEquals(99_999_999_999_999L, json.getJSONArray("transactions").getJSONObject(0).getLong("amountMinor"))
             assertEquals("বাংলা", json.getJSONArray("notes").getJSONObject(0).getString("body"))
             assertEquals(123L, json.getJSONArray("goals").getJSONObject(0).getLong("currentAmountMinor"))
+            assertEquals(100L, target.transactionDao().observeReserved("JPY").first())
             assertEquals(75, json.getJSONArray("categoryBudgets").getJSONObject(0).getInt("alertThreshold"))
             assertEquals("WEEKLY", json.getJSONArray("reminders").getJSONObject(0).getString("repeatRule"))
             assertEquals("Renamed locally", json.getJSONArray("categories").getJSONObject(0).getString("name"))
@@ -92,7 +94,7 @@ class ImportTest {
         db.categoryDao().insert(CategoryEntity("z-category", "Food", TransactionType.EXPENSE, "restaurant", false, 0, 1, 2))
         db.transactionDao().insert(TransactionEntity("entry", TransactionType.EXPENSE, 99_999_999_999_999L, "BDT", "z-category", "Lunch", null, 100, PaymentMethod.CASH, 1, 2))
         db.monthlyBudgetDao().save(MonthlyBudgetEntity("JPY", 1000))
-        db.goalDao().insert(GoalEntity("goal", "Trip", 1000, 123, "JPY", null, "", "flight", 1, 2))
+        db.goalDao().insert(GoalEntity("goal", "Trip", 1000, 123, "JPY", null, "", "flight", 1, 2, reservedMinor = 100))
         db.noteDao().insert(NoteEntity("note", "Plan", "বাংলা", 1, 2))
         db.categoryBudgetDao().save(CategoryBudgetEntity("z-category:BDT", "z-category", "BDT", 50000, 75))
         db.reminderDao().save(ReminderEntity("reminder", "Pay bill", "বাংলা", 1000, "WEEKLY", false, 1, 2))

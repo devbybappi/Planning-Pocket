@@ -180,6 +180,10 @@ private fun BalanceCard(
             style = MaterialTheme.typography.displaySmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
             color = MaterialTheme.colorScheme.primary,
         )
+        if (summary.reservedMinor > 0) {
+            Text(stringResource(R.string.goal_reserved_total, displayMoney(summary.reservedMinor, summary.currencyCode)),
+                style = MaterialTheme.typography.bodySmall)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SummaryTile(
                 label = stringResource(R.string.home_income),

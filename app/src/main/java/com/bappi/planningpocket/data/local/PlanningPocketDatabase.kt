@@ -37,7 +37,7 @@ import com.bappi.planningpocket.data.local.entity.TransactionEntity
         com.bappi.planningpocket.data.local.entity.CategoryBudgetEntity::class,
         com.bappi.planningpocket.data.local.entity.ReminderEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -85,11 +85,17 @@ abstract class PlanningPocketDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE goals ADD COLUMN reservedMinor INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun create(context: Context, name: String = NAME): PlanningPocketDatabase =
             Room.databaseBuilder(
                 context.applicationContext,
                 PlanningPocketDatabase::class.java,
                 name,
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6).build()
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7).build()
     }
 }

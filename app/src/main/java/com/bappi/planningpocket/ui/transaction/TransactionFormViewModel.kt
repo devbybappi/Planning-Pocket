@@ -38,6 +38,7 @@ internal data class TransactionDraft(
 internal sealed interface SaveTransactionState {
     data object Idle : SaveTransactionState
     data object Saving : SaveTransactionState
+    data class OverBudget(val excess: Long, val currency: String) : SaveTransactionState
     data object Saved : SaveTransactionState
     data class Failed(@param:StringRes val message: Int) : SaveTransactionState
 }
@@ -79,7 +80,7 @@ internal class TransactionFormViewModel(
 
     fun save(draft: TransactionDraft) {
         if (_saveState.value == SaveTransactionState.Saving ||
-            _saveState.value == SaveTransactionState.Saved
+            _saveState.value == SaveTransactionState.Saved || _saveState.value is SaveTransactionState.OverBudget
         ) return
 
         val amount = Money.parseToMinor(draft.amount, draft.currencyCode)
@@ -105,12 +106,11 @@ internal class TransactionFormViewModel(
         _saveState.value = SaveTransactionState.Saving
         viewModelScope.launch {
             _saveState.value = try {
-                val error = if (transactionId == null) {
-                    (container.transactionRepository.add(input) as? Outcome.Failure)?.error
-                } else {
-                    (container.transactionRepository.update(transactionId, input) as? Outcome.Failure)?.error
+                when (val result = container.saveTransaction(transactionId, input)) {
+                    is Outcome.Failure -> SaveTransactionState.Failed(result.error.messageResource())
+                    is Outcome.Success -> result.value?.let { SaveTransactionState.OverBudget(it, input.currencyCode) }
+                        ?: SaveTransactionState.Saved
                 }
-                if (error == null) SaveTransactionState.Saved else SaveTransactionState.Failed(error.messageResource())
             } catch (exception: SQLiteException) {
                 Log.e("TransactionForm", "Could not save the transaction", exception)
                 SaveTransactionState.Failed(R.string.transaction_error_save)

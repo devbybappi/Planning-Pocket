@@ -40,7 +40,9 @@ internal class GoalsViewModel(app: Application) : AndroidViewModel(app) {
     fun contribute(goal: GoalEntity, input: String, done: () -> Unit) {
         val amount = Money.parseToMinor(input, goal.currencyCode)
         if (amount == null || amount !in 1..LIMIT) { error = R.string.goal_invalid_amount; return }
-        perform(done) { check(dao.contribute(goal.id, amount, System.currentTimeMillis(), LIMIT) == 1) }
+        perform(done) {
+            if (dao.contribute(goal.id, amount, System.currentTimeMillis(), LIMIT) == 0) error = R.string.goal_unavailable_funds
+        }
     }
 
     fun delete(goal: GoalEntity, done: () -> Unit) = perform(done) { dao.delete(goal.id) }
@@ -50,7 +52,7 @@ internal class GoalsViewModel(app: Application) : AndroidViewModel(app) {
         busy = true
         error = null
         viewModelScope.launch {
-            try { action(); done() }
+            try { action(); if (error == null) done() }
             catch (e: android.database.SQLException) { error = R.string.goal_save_error }
             catch (e: IllegalStateException) { error = R.string.goal_save_error }
             finally { busy = false }

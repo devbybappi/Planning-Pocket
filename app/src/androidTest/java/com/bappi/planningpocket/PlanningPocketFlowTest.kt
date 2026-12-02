@@ -344,7 +344,13 @@ class PlanningPocketFlowTest {
     private fun checkGoals() {
         val dao = app.container.goalDao
         val name = "Goal test " + UUID.randomUUID().toString().take(8)
-        val before = runBlocking { app.container.transactionRepository.observeBalance("BDT").first().balanceMinor }
+        val repository = app.container.transactionRepository
+        val balance = runBlocking { repository.observeBalance("BDT").first().balanceMinor }
+        val funds = runBlocking { repository.add(com.bappi.planningpocket.domain.transaction.TransactionInput(
+            TransactionType.INCOME, 25_000L + (-balance).coerceAtLeast(0), "BDT", "default_income_salary",
+            name, null, System.currentTimeMillis(), PaymentMethod.CASH
+        )) } as com.bappi.planningpocket.data.repository.Outcome.Success
+        val before = runBlocking { repository.observeBalance("BDT").first().balanceMinor }
         try {
             click(awaitNode("create goal") { it.contentDescription?.toString() == text(R.string.goal_create) })
             click(awaitText(R.string.goal_save))
@@ -355,16 +361,13 @@ class PlanningPocketFlowTest {
             awaitNode("saved goal") { it.text?.toString() == name }
             val goal = runBlocking { withTimeout(15_000) { dao.observeAll().first { rows -> rows.any { it.name == name } } } }.single { it.name == name }
             assertEquals(100_000L, goal.targetAmountMinor)
-            fun openOptions() = click(awaitNode("goal options") { it.contentDescription?.toString() == app.getString(R.string.goal_options, name) })
-            openOptions()
             click(awaitText(R.string.goal_contribute))
             awaitText(R.string.goal_allocation_info)
             setText(awaitNode("contribution amount") { it.text?.toString() == app.getString(R.string.goal_contribution_amount, "BDT") }, "250")
             click(awaitText(R.string.goal_save))
             runBlocking { withTimeout(15_000) { dao.observeAll().first { rows -> rows.any { it.id == goal.id && it.currentAmountMinor == 25_000L } } } }
-            assertEquals(before, runBlocking { app.container.transactionRepository.observeBalance("BDT").first().balanceMinor })
-            openOptions()
-            click(awaitText(R.string.goal_edit))
+            assertEquals(before - 25_000L, runBlocking { app.container.transactionRepository.observeBalance("BDT").first().balanceMinor })
+            click(awaitNode("edit goal") { it.contentDescription?.toString() == text(R.string.goal_edit) })
             setText(awaitText(R.string.goal_target_amount), "2000")
             click(awaitText(R.string.goal_save))
             val edited = runBlocking { withTimeout(15_000) { dao.observeAll().first { rows -> rows.any { it.id == goal.id && it.targetAmountMinor == 200_000L } } } }.single { it.id == goal.id }
@@ -383,16 +386,14 @@ class PlanningPocketFlowTest {
                     }
                 } finally { screenshot.recycle() }
             }
-            openOptions()
-            click(awaitText(R.string.goal_delete))
+            click(awaitNode("delete goal") { it.contentDescription?.toString() == text(R.string.goal_delete) })
             click(awaitText(R.string.transaction_cancel))
             assertEquals(true, runBlocking { dao.observeAll().first() }.any { it.id == goal.id })
-            openOptions()
-            click(awaitText(R.string.goal_delete))
+            click(awaitNode("delete goal") { it.contentDescription?.toString() == text(R.string.goal_delete) })
             click(awaitText(R.string.transaction_delete_action))
             runBlocking { withTimeout(15_000) { dao.observeAll().first { rows -> rows.none { it.id == goal.id } } } }
         } finally {
-            runBlocking { dao.observeAll().first().filter { it.name == name }.forEach { dao.delete(it.id) } }
+            runBlocking { dao.observeAll().first().filter { it.name == name }.forEach { dao.delete(it.id) }; repository.delete(funds.value) }
         }
     }
 
@@ -476,7 +477,20 @@ class PlanningPocketFlowTest {
                 it.contentDescription?.toString() == text(R.string.transaction_amount)
             }, "123.45")
             setText(awaitText(R.string.transaction_description), title)
-            click(awaitText(save))
+            if (type == TransactionType.EXPENSE) {
+                val budgets = app.container.monthlyBudgetDao
+                val original = runBlocking { budgets.observe(currency).first() }
+                try {
+                    val month = com.bappi.planningpocket.domain.time.DateRanges.month(System.currentTimeMillis())
+                    val spent = runBlocking { repository.observeSummary(currency, month).first().expenseMinor }
+                    runBlocking { budgets.save(com.bappi.planningpocket.data.local.entity.MonthlyBudgetEntity(currency, spent + 1)) }
+                    click(awaitText(save))
+                    awaitText(R.string.monthly_limit_title)
+                    click(awaitText(android.R.string.ok))
+                } finally {
+                    runBlocking { if (original == null) budgets.delete(currency) else budgets.save(original) }
+                }
+            } else click(awaitText(save))
             awaitText(R.string.home_overview)
 
             val saved = runBlocking { repository.observe(filter).first() }.single().transaction

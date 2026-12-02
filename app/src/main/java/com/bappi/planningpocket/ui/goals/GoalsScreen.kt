@@ -71,7 +71,6 @@ internal fun GoalsScreen(createRequested: Boolean, onCreateHandled: () -> Unit, 
         else if (goals!!.isEmpty()) item { Text(stringResource(R.string.goal_empty), modifier = Modifier.padding(vertical = 24.dp)) }
         items(goals.orEmpty(), key = { it.id }) { goal ->
             val color = if (goal.iconKey == "fund") MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.tertiary
-            var menu by remember { mutableStateOf(false) }
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .3f))) {
                 Box(Modifier.fillMaxWidth().height(4.dp).background(color))
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -80,14 +79,6 @@ internal fun GoalsScreen(createRequested: Boolean, onCreateHandled: () -> Unit, 
                             if (goal.iconKey == "laptop") Icon(painterResource(R.drawable.ic_goal_laptop), null, Modifier.padding(12.dp).size(30.dp), tint = color)
                             else if (goal.iconKey == "fund") Icon(painterResource(R.drawable.ic_goal_fund), null, Modifier.padding(12.dp).size(30.dp), tint = color)
                             else Icon(Icons.Outlined.Place, null, Modifier.padding(12.dp).size(30.dp), tint = color)
-                        }
-                        Box {
-                            IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.goal_options, goal.name)) }
-                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.goal_contribute)) }, onClick = { menu = false; model.clearError(); contributionId = goal.id })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.goal_edit)) }, onClick = { menu = false; model.clearError(); editingId = goal.id })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.goal_delete)) }, onClick = { menu = false; model.clearError(); deleteId = goal.id })
-                            }
                         }
                     }
                     Text(goal.name, modifier = Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleLarge)
@@ -99,6 +90,11 @@ internal fun GoalsScreen(createRequested: Boolean, onCreateHandled: () -> Unit, 
                     LinearProgressIndicator(progress = { ratio.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp), color = color, trackColor = color.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {})
                     Text(NumberFormat.getPercentInstance(locale).apply { roundingMode = java.math.RoundingMode.HALF_UP }.format(ratio), style = MaterialTheme.typography.labelSmall, modifier = Modifier.align(Alignment.End), color = color)
                     goal.targetDate?.let { Text(DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR), style = MaterialTheme.typography.bodySmall) }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { model.clearError(); contributionId = goal.id }) { Text(stringResource(R.string.goal_contribute)) }
+                        IconButton(onClick = { model.clearError(); editingId = goal.id }) { Icon(Icons.Outlined.Edit, stringResource(R.string.goal_edit)) }
+                        IconButton(onClick = { model.clearError(); deleteId = goal.id }) { Icon(Icons.Outlined.Delete, stringResource(R.string.goal_delete)) }
+                    }
                     if (goal.note.isNotBlank()) Text(goal.note, style = MaterialTheme.typography.bodySmall)
                 }
             }

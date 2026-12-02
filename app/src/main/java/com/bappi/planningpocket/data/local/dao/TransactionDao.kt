@@ -111,6 +111,9 @@ interface TransactionDao {
         endMillis: Long,
     ): Flow<List<CategoryTotal>>
 
+    @Query("SELECT COALESCE(SUM(reservedMinor), 0) FROM goals WHERE currencyCode=:currencyCode")
+    fun observeReserved(currencyCode: String): Flow<Long>
+
     @Query("SELECT COUNT(*) FROM transactions")
     fun observeCount(): Flow<Int>
 }

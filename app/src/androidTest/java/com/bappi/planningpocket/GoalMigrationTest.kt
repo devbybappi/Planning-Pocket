@@ -19,6 +19,8 @@ class GoalMigrationTest {
     @Test fun upgradingVersionFourPreservesNotes() = runBlocking { checkMigration(4) }
     @Test fun upgradingVersionFivePreservesCategoryBudgets() = runBlocking { checkMigration(5) }
 
+    @Test fun upgradingVersionSixKeepsPriorProgressUnreserved() = runBlocking { checkMigration(6) }
+
     private suspend fun checkMigration(version: Int) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
@@ -54,6 +56,7 @@ class GoalMigrationTest {
                 }
                 if (version == 2) assertEquals(0, upgraded.goalDao().observeAll().first().size)
                 else assertEquals(25000L, upgraded.goalDao().observeAll().first().single().currentAmountMinor)
+                assertEquals(0L, upgraded.transactionDao().observeReserved("BDT").first())
                 assertEquals(if (version >= 4) 1 else 0, upgraded.noteDao().observeAll().first().size)
                 if (version >= 4) assertEquals("Keep this note", upgraded.noteDao().observeAll().first().single().body)
                 assertEquals(if (version >= 5) 1 else 0, upgraded.categoryBudgetDao().observeAll().first().size)

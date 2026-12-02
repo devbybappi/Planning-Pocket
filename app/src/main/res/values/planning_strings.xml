@@ -43,7 +43,7 @@
     <string name="home_good_afternoon">Good afternoon, %1$s</string>
     <string name="home_good_evening">Good evening, %1$s</string>
     <string name="home_overview">Your financial overview</string>
-    <string name="home_total_balance">Total balance</string>
+    <string name="home_total_balance">Available balance</string>
     <string name="home_income">Income</string>
     <string name="home_expenses">Expenses</string>
     <string name="home_monthly_budget">Monthly budget</string>
@@ -106,10 +106,10 @@
     <string name="goal_contribute">Add contribution</string>
     <string name="goal_encouragement">Keep it up!</string>
     <string name="goal_encouragement_body">Every small contribution brings you closer to your dreams.</string>
-    <string name="goal_allocation_info">This tracks your goal progress. Your balance stays unchanged.</string>
+    <string name="goal_allocation_info">This amount moves from your available balance into this goal.</string>
     <string name="goal_contribution_amount">Contribution (%1$s)</string>
     <string name="goal_save">Save</string>
-    <string name="goal_delete_confirm">Delete %1$s and its saved progress? Your balance will not change.</string>
+    <string name="goal_delete_confirm">Delete %1$s? Money set aside from your balance will become available again.</string>
     <string name="goal_name">Goal name</string>
     <string name="goal_target_amount">Target amount</string>
     <string name="goal_target_date">Set target date (optional)</string>
@@ -155,4 +155,8 @@
     <string name="export_csv">Export transactions as CSV</string>
     <string name="export_success">Export saved successfully.</string>
     <string name="export_error">Could not finish the export. The file may be incomplete. Please try again.</string>
+    <string name="goal_unavailable_funds">The amount exceeds your available funds or the contribution limit.</string>
+    <string name="monthly_limit_title">Monthly budget exceeded</string>
+    <string name="monthly_limit_message">Expense saved. You are %1$s over your monthly budget.</string>
+    <string name="goal_reserved_total">Set aside for goals: %1$s</string>
 </resources>

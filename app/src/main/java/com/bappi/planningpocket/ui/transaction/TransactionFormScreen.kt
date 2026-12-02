@@ -128,6 +128,14 @@ internal fun TransactionFormScreen(
         viewModel.clearError()
     }
 
+    (saveState as? SaveTransactionState.OverBudget)?.let { warning ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = onClosed,
+            title = { Text(stringResource(R.string.monthly_limit_title)) },
+            text = { Text(stringResource(R.string.monthly_limit_message, Money.format(warning.excess, warning.currency))) },
+            confirmButton = { TextButton(onClick = onClosed) { Text(stringResource(android.R.string.ok)) } },
+        )
+    }
     BackHandler(enabled = saving) {}
     LaunchedEffect(saveState) {
         if (saveState == SaveTransactionState.Saved) onClosed()

@@ -1,5 +1,7 @@
 package com.bappi.planningpocket
 
+import com.bappi.planningpocket.data.repository.saveCheckingBudget
+import com.bappi.planningpocket.domain.transaction.TransactionInput
 import android.app.Application
 import android.content.Context
 import com.bappi.planningpocket.data.local.PlanningPocketDatabase
@@ -29,6 +31,9 @@ class AppContainer(context: Context, account: com.bappi.planningpocket.data.auth
     val noteDao = database.noteDao()
     val reminderDao = database.reminderDao()
     val reminderManager = com.bappi.planningpocket.data.reminder.ReminderManager(context.applicationContext, reminderDao, isActive)
+    internal suspend fun saveTransaction(id: String?, input: TransactionInput) =
+        database.saveCheckingBudget(transactionRepository, id, input)
+
     val transactionRepository = TransactionRepository(
         transactionDao = database.transactionDao(),
         categoryDao = database.categoryDao(),

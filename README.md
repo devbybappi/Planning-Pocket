@@ -16,7 +16,7 @@ Open the APK on a phone running Android 7.0 or newer. If prompted, allow install
 | --- | --- |
 | Transactions | Record income and expenses, browse by calendar date, and search, filter, edit, or delete entries. |
 | Budgets | Set monthly and category budgets. Track spending separately for each currency. |
-| Planning | Track savings goals, write notes, and schedule one-time or recurring reminders. Goal contributions track progress independently of the available balance. |
+| Planning | Track savings goals, write notes, and schedule one-time or recurring reminders. Goal contributions set aside available money in the selected currency. |
 | Backups | Export transactions to CSV, or use JSON to back up and restore local records. |
 
 The interface supports English and Bangla, with light, dark, and system appearance settings. Firebase handles sign-in. Room stores financial records locally on the device, separately for each verified account.

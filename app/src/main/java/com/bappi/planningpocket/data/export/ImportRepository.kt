@@ -20,7 +20,7 @@ class ImportRepository(private val database: PlanningPocketDatabase) {
         val root = parser.nextValue() as? JSONObject ?: error("Expected backup")
         require(parser.nextClean() == '\u0000')
         require(root.get("schemaVersion") in listOf(1, 2, 3) && root.get("app") == "Planning Pocket")
-        require(root.get("databaseVersion") in listOf(1, 2, 3, 4, 5, 6))
+        require(root.get("databaseVersion") in listOf(1, 2, 3, 4, 5, 6, 7))
         val keys = listOf("categories", "transactions", "monthlyBudgets", "goals", "notes") +
             (if (root.getInt("schemaVersion") >= 2) listOf("categoryBudgets") else emptyList()) +
             (if (root.getInt("schemaVersion") >= 3) listOf("reminders") else emptyList())
@@ -70,6 +70,7 @@ class ImportRepository(private val database: PlanningPocketDatabase) {
                     }
                     "goals" -> {
                         string("name", 100); amount("targetAmountMinor"); amount("currentAmountMinor", 0); currency()
+                        if (root.getInt("databaseVersion") >= 7) number("reservedMinor", 0, values.getAsLong("currentAmountMinor"))
                         number("targetDate", nullable = true); string("note", 1000, blank = true); string("iconKey", 100)
                     }
                     "notes" -> { string("title", 100); string("body", 10000, blank = true) }

@@ -29,9 +29,9 @@ data class PeriodSummary(
     val currencyCode: String,
     val incomeMinor: Long,
     val expenseMinor: Long,
+    val reservedMinor: Long = 0,
 ) {
-    /** Balance = Total Income - Total Expense (spec section 9). Calculated, never stored. */
-    val balanceMinor: Long get() = incomeMinor - expenseMinor
+    val balanceMinor: Long get() = incomeMinor - expenseMinor - reservedMinor
 }
 
 class TransactionRepository(
@@ -70,7 +70,9 @@ class TransactionRepository(
 
     /** The dashboard's "current balance": every transaction ever, in one currency. */
     fun observeBalance(currencyCode: String): Flow<PeriodSummary> =
-        observeSummary(currencyCode, TimeRange.ALL)
+        combine(observeSummary(currencyCode, TimeRange.ALL), transactionDao.observeReserved(currencyCode)) { totals, reserved ->
+            totals.copy(reservedMinor = reserved)
+        }
 
     fun observeTotalsByCategory(
         type: TransactionType,
