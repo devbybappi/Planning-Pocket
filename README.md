@@ -6,7 +6,7 @@ Planning Pocket helps you answer three everyday questions on Android: how much y
 
 ## Install on Android
 
-[Download Planning Pocket 1.0 for Android](https://github.com/devbybappi/Planning-Pocket/releases/download/v1.0/PlanningPocket-1.0.apk)
+[Download Planning Pocket 1.1 for Android](https://github.com/devbybappi/Planning-Pocket/releases/download/v1.1/PlanningPocket-1.1.apk)
 
 Open the APK on a phone running Android 7.0 or newer. If prompted, allow installation from the browser or file manager you used to open it.
 
