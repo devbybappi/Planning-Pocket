@@ -4,6 +4,12 @@
 
 Planning Pocket helps you answer three everyday questions on Android: how much you have, where your money went, and how close you are to your budget. The Home screen brings balances, category spending, and recent transactions together for the selected currency.
 
+## Install on Android
+
+[Download Planning Pocket 1.0 for Android](https://github.com/devbybappi/Planning-Pocket/releases/download/v1.0/PlanningPocket-1.0.apk)
+
+Open the APK on a phone running Android 7.0 or newer. If prompted, allow installation from the browser or file manager you used to open it.
+
 ## Features
 
 | Area | What you can do |
