@@ -40,6 +40,7 @@ internal class HomeViewModel(
 ) : AndroidViewModel(application) {
     private val container = (application as PlanningPocketApp).container
     private val repository = container.transactionRepository
+    val profile = container.settings.profile
     val currency = savedStateHandle.getStateFlow("home_currency", Money.DEFAULT_CURRENCY)
     private val currentMonth = MutableStateFlow(DateRanges.month(System.currentTimeMillis()))
     var budgetSaveError by mutableStateOf(false)

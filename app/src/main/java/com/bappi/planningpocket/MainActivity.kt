@@ -18,8 +18,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val session by (application as PlanningPocketApp).session.collectAsState()
-            androidx.compose.runtime.key(session) {
             val appearance by (application as PlanningPocketApp).container.settings.appearance.collectAsState()
             val dark = when (appearance) { Appearance.SYSTEM -> isSystemInDarkTheme(); Appearance.DARK -> true; Appearance.LIGHT -> false }
             SideEffect {
@@ -29,8 +27,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             PlanningPocketTheme(darkTheme = dark) {
-                PlanningPocketNavHost(verifiedSession = session != null)
-            }
+                PlanningPocketNavHost()
             }
         }
     }

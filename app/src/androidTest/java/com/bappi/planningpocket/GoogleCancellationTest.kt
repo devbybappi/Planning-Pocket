@@ -16,7 +16,8 @@ import org.junit.runner.RunWith
 class GoogleCancellationTest {
     @Test
     fun cancelledAccountChooserPreservesExistingSession() = runBlocking {
-        val auth = FirebaseAuth.getInstance()
+        val firebase = com.google.firebase.FirebaseApp.initializeApp(InstrumentationRegistry.getInstrumentation().targetContext)
+        val auth = FirebaseAuth.getInstance(checkNotNull(firebase))
         val originalUid = auth.currentUser?.uid
         val repository = FirebaseAuthRepository(auth) {
             throw GetCredentialCancellationException()

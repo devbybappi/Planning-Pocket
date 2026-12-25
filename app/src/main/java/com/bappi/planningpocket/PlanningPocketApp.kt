@@ -2,6 +2,7 @@ package com.bappi.planningpocket
 
 import com.bappi.planningpocket.data.repository.saveCheckingBudget
 import com.bappi.planningpocket.domain.transaction.TransactionInput
+import com.bappi.planningpocket.data.auth.AccountStorage
 import android.app.Application
 import android.content.Context
 import com.bappi.planningpocket.data.local.PlanningPocketDatabase
@@ -18,7 +19,7 @@ import kotlinx.coroutines.launch
  *
  * In a ViewModel: (application as PlanningPocketApp).container.transactionRepository
  */
-class AppContainer(context: Context, account: com.bappi.planningpocket.data.auth.AccountStorage, isActive: () -> Boolean = { true }) {
+class AppContainer(context: Context, account: AccountStorage, isActive: () -> Boolean = { true }) {
     val settings = com.bappi.planningpocket.data.settings.AppSettings(context, account.preferencesName)
     private val database = PlanningPocketDatabase.create(context, account.databaseName)
     val exportRepository = com.bappi.planningpocket.data.export.ExportRepository(database, settings)
@@ -43,49 +44,18 @@ class AppContainer(context: Context, account: com.bappi.planningpocket.data.auth
 class PlanningPocketApp : Application() {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val stores = java.util.concurrent.ConcurrentHashMap<String, AppContainer>()
-    val session = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
-    private val firebase get() = com.google.firebase.auth.FirebaseAuth.getInstance()
-    private fun verifiedUid() = firebase.currentUser?.takeIf { it.isEmailVerified }?.uid
-    val container: AppContainer
-        @Synchronized get() {
-            val uid = verifiedUid()
-            val key = uid ?: "signed_out"
-            return stores.getOrPut(key) {
-                val storage = uid?.let(com.bappi.planningpocket.data.auth.AccountStorage::forUser)
-                    ?: com.bappi.planningpocket.data.auth.AccountStorage.signedOut
-                AppContainer(this, storage) { uid != null && uid == verifiedUid() }.also { created ->
-                    appScope.launch { created.categoryRepository.ensureDefaults() }
-                }
-            }
-        }
+    lateinit var container: AppContainer
+        private set
 
     override fun onCreate() {
         super.onCreate()
-        firebase.addAuthStateListener {
-            val user = it.currentUser
-            val previous = session.value
-            session.value = user?.takeIf { account -> account.isEmailVerified }?.uid
-            appScope.launch {
-                try {
-                    previous?.let { id -> stores[id]?.reminderManager?.cancelScheduled() }
-                    container.reminderManager.refresh()
-                }
-                catch (e: Exception) { android.util.Log.e("PlanningPocket", "Could not schedule reminders", e) }
-            }
-        }
+        container = AppContainer(this, AccountStorage.local(this))
         appScope.launch {
-            com.bappi.planningpocket.data.auth.AuthProvider.changes.collect {
-                try {
-                    val previous = session.value
-                    session.value = verifiedUid()
-                    if (previous != session.value) {
-                        previous?.let { id -> stores[id]?.reminderManager?.cancelScheduled() }
-                        container.reminderManager.refresh()
-                    }
-                } catch (e: Exception) {
-                    android.util.Log.e("PlanningPocket", "Could not update account reminders", e)
-                }
+            container.categoryRepository.ensureDefaults()
+            try {
+                container.reminderManager.refresh()
+            } catch (error: Exception) {
+                android.util.Log.e("PlanningPocket", "Could not schedule reminders", error)
             }
         }
     }

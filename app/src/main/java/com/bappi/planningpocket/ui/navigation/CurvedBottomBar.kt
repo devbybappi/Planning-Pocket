@@ -1,12 +1,12 @@
 package com.bappi.planningpocket.ui.navigation
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,7 +38,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -47,12 +46,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bappi.planningpocket.R
 import com.bappi.planningpocket.ui.theme.PlanningPocketTheme
-import kotlin.math.abs
 import kotlin.math.min
 
 internal enum class MainTab(val route: String, @param:StringRes val label: Int) {
@@ -79,7 +76,7 @@ internal fun CurvedBottomBar(
     val tabs = MainTab.entries
     val movement = spring<Float>(
         dampingRatio = Spring.DampingRatioNoBouncy,
-        stiffness = Spring.StiffnessMediumLow,
+        stiffness = 460f,
     )
     val position = animateFloatAsState(selected.ordinal.toFloat(), movement, label = "Tab position")
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -91,7 +88,9 @@ internal fun CurvedBottomBar(
     val colorScheme = MaterialTheme.colorScheme
     val barColor = PlanningPocketTheme.extendedColors.navigationSurface
 
-    Box(modifier.fillMaxWidth().height(BarHeight + insets.calculateBottomPadding())) {
+    val curve = androidx.compose.runtime.remember { Path() }
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth().height(BarHeight + insets.calculateBottomPadding())) {
+        val barWidth = constraints.maxWidth
         Canvas(Modifier.matchParentSize()) {
             val left = (leftInset + sidePadding).toPx()
             val right = size.width - (rightInset + sidePadding).toPx()
@@ -100,7 +99,8 @@ internal fun CurvedBottomBar(
             val top = BarTop.toPx()
             val depth = 34.dp.toPx()
             val shoulder = min(54.dp.toPx(), min(center, size.width - center))
-            val curve = Path().apply {
+            curve.apply {
+                reset()
                 moveTo(0f, top)
                 lineTo(center - shoulder, top)
                 cubicTo(
@@ -132,6 +132,24 @@ internal fun CurvedBottomBar(
             )
         }
 
+        // Draw the selected icon on the same moving center as the notch.
+        Crossfade(
+            targetState = selected,
+            animationSpec = tween(150),
+            label = "Selected icon",
+            modifier = Modifier.align(Alignment.TopCenter)
+                .offset(y = IndicatorCenterY - IconSize / 2)
+                .size(IconSize)
+                .graphicsLayer {
+                    val fraction = (position.value + 0.5f) / tabs.size - 0.5f
+                    val usable = barWidth - (leftInset + rightInset + sidePadding * 2).toPx()
+                    translationX = (leftInset - rightInset).toPx() / 2 +
+                        usable * fraction * if (rightToLeft) -1f else 1f
+                },
+        ) { tab ->
+            TabIcon(tab, true, colorScheme.onPrimary, Modifier.size(IconSize))
+        }
+
         Row(
             Modifier.fillMaxWidth().height(BarHeight)
                 .padding(PaddingValues(
@@ -148,24 +166,23 @@ internal fun CurvedBottomBar(
                     animationSpec = movement,
                     label = "${tab.name} icon lift",
                 )
-                val proximity = (1f - abs(position.value - tab.ordinal) * 2f).coerceIn(0f, 1f)
-                val activeTint = lift.value * proximity
-                val tint = lerp(colorScheme.outline, colorScheme.onPrimary, activeTint)
                 Box(
                     modifier = Modifier.weight(1f).height(BarHeight)
                         .selectable(selected = isSelected, onClick = { onSelect(tab) }, role = Role.Tab)
                         .semantics { contentDescription = label },
                 ) {
-                    val iconModifier = Modifier.align(Alignment.TopCenter).offset {
-                        val centerY = InactiveIconCenterY +
-                            (IndicatorCenterY - InactiveIconCenterY) * lift.value
-                        IntOffset(0, (centerY - IconSize / 2).roundToPx())
-                    }.size(IconSize)
-                    TabIcon(tab, activeTint > 0.5f, tint, iconModifier)
+                    val iconModifier = Modifier.align(Alignment.TopCenter)
+                        .offset(y = InactiveIconCenterY - IconSize / 2)
+                        .size(IconSize)
+                        .graphicsLayer {
+                            alpha = 1f - lift.value
+                            translationY = -8.dp.toPx() * lift.value
+                        }
+                    TabIcon(tab, false, colorScheme.outline, iconModifier)
                     TabLabel(
                         label = label,
-                        selected = isSelected,
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
+                            .graphicsLayer { alpha = lift.value },
                     )
                 }
             }
@@ -205,19 +222,13 @@ private fun TabIcon(
 }
 
 @Composable
-private fun TabLabel(label: String, selected: Boolean, modifier: Modifier) {
-    AnimatedVisibility(
-        visible = selected,
+private fun TabLabel(label: String, modifier: Modifier) {
+    Text(
+        text = label,
         modifier = modifier.clearAndSetSemantics {},
-        enter = fadeIn(),
-        exit = fadeOut(),
-    ) {
-        Text(
-            text = label,
-            color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
+        color = MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.labelSmall,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }

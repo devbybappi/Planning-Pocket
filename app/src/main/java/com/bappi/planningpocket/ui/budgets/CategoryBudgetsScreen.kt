@@ -1,5 +1,6 @@
 package com.bappi.planningpocket.ui.budgets
 
+import com.bappi.planningpocket.ui.theme.animatedProgress
 import android.app.Application
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -97,7 +98,8 @@ internal fun CategoryBudgetsScreen(onClose: () -> Unit, model: CategoryBudgetsVi
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(categoryName(row.category), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.cb_spent, Money.format(row.spent, b.currencyCode), Money.format(b.amountMinor, b.currencyCode)))
-                    LinearProgressIndicator(progress = { (row.spent.toFloat() / b.amountMinor).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth(),
+                    val progressState = animatedProgress(row.spent.toFloat() / b.amountMinor)
+                    LinearProgressIndicator(progress = { progressState.value }, modifier = Modifier.fillMaxWidth(),
                         color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
                     Text(stringResource(when (status) {
                         BudgetStatus.UNDER -> R.string.cb_under

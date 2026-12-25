@@ -17,6 +17,11 @@ class AppSettingsTest {
         val name = "settings-test-${UUID.randomUUID()}"
         try {
             val settings = AppSettings(context, name)
+            assertEquals("", settings.profile.value.name)
+            settings.setProfile("  Asha ", " ")
+            assertEquals("Asha", AppSettings(context, name).profile.value.name)
+            settings.setProfile("", "")
+            assertEquals("", AppSettings(context, name).profile.value.name)
             settings.setAppearance(Appearance.DARK)
             settings.setCurrency("JPY")
             val reloaded = AppSettings(context, name)

@@ -1,5 +1,8 @@
 package com.bappi.planningpocket.ui.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -7,10 +10,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.bappi.planningpocket.data.auth.AuthProvider
-import com.bappi.planningpocket.ui.auth.AuthScreen
-import com.bappi.planningpocket.ui.auth.ForgotPasswordScreen
-import com.bappi.planningpocket.ui.auth.VerifyEmailScreen
 import com.bappi.planningpocket.ui.onboarding.OnboardingScreen
 import com.bappi.planningpocket.ui.splash.SplashScreen
 import com.bappi.planningpocket.ui.transaction.TransactionHistoryScreen
@@ -22,9 +21,6 @@ import com.bappi.planningpocket.ui.transaction.TransactionTypeArgument
 object Routes {
     const val SPLASH = "splash"
     const val ONBOARDING = "onboarding"
-    const val AUTH = "auth"
-    const val FORGOT_PASSWORD = "forgot_password"
-    const val VERIFY_EMAIL = "verify_email"
     const val HOME = "home"
     const val ADD_TRANSACTION = "add_transaction"
     const val TRANSACTION_DETAIL = "transaction_detail"
@@ -34,7 +30,6 @@ object Routes {
 
 @Composable
 fun PlanningPocketNavHost(
-    verifiedSession: Boolean,
     navController: NavHostController = rememberNavController(),
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -44,19 +39,13 @@ fun PlanningPocketNavHost(
     NavHost(
         navController = navController,
         startDestination = Routes.SPLASH,
+        enterTransition = { fadeIn(tween(220)) },
+        exitTransition = { fadeOut(tween(150)) },
     ) {
         composable(Routes.SPLASH) {
             SplashScreen(
                 onSplashFinished = {
-                    // Keep unverified accounts at verification and remember onboarding.
-                    val user = AuthProvider.repository.currentUser
-                    val destination =
-                        when {
-                            verifiedSession -> Routes.HOME
-                            user != null -> Routes.VERIFY_EMAIL
-                            onboarding.getBoolean("seen", false) -> Routes.AUTH
-                            else -> Routes.ONBOARDING
-                        }
+                    val destination = if (onboarding.getBoolean("seen", false)) Routes.HOME else Routes.ONBOARDING
                     navController.navigate(destination) {
                         popUpTo(Routes.SPLASH) { inclusive = true }
                     }
@@ -64,53 +53,22 @@ fun PlanningPocketNavHost(
             )
         }
 
-        if (verifiedSession) {
-            protectedRoutes(navController)
-            return@NavHost
-        }
-
         composable(Routes.ONBOARDING) {
             OnboardingScreen(
                 onFinished = {
                     onboarding.edit().putBoolean("seen", true).apply()
-                    navController.navigate(Routes.AUTH) {
+                    navController.navigate(Routes.HOME) {
                         popUpTo(Routes.ONBOARDING) { inclusive = true }
                     }
                 }
             )
         }
 
-        composable(Routes.AUTH) {
-            AuthScreen(
-                onAuthenticated = { /* The verified session opens the protected graph. */ },
-                onNeedsEmailVerification = {
-                    navController.navigate(Routes.VERIFY_EMAIL) {
-                        popUpTo(Routes.AUTH) { inclusive = true }
-                    }
-                },
-                onForgotPassword = { navController.navigate(Routes.FORGOT_PASSWORD) },
-            )
-        }
-
-        composable(Routes.FORGOT_PASSWORD) {
-            ForgotPasswordScreen(onBack = { navController.popBackStack() })
-        }
-
-        composable(Routes.VERIFY_EMAIL) {
-            VerifyEmailScreen(
-                onVerified = { /* The verified session opens the protected graph. */ },
-                onUseDifferentEmail = {
-                    navController.navigate(Routes.AUTH) {
-                        popUpTo(Routes.VERIFY_EMAIL) { inclusive = true }
-                    }
-                },
-            )
-        }
-
+        mainRoutes(navController)
     }
 }
 
-private fun androidx.navigation.NavGraphBuilder.protectedRoutes(navController: NavHostController) {
+private fun androidx.navigation.NavGraphBuilder.mainRoutes(navController: NavHostController) {
     composable(Routes.HOME) {
         MainScreen(
             onHistoryClick = { navController.navigate(Routes.TRANSACTION_HISTORY) },

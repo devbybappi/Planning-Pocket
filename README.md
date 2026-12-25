@@ -6,7 +6,9 @@ Planning Pocket helps you answer three everyday questions on Android: how much y
 
 ## Install on Android
 
-[Download Planning Pocket 1.1 for Android](https://github.com/devbybappi/Planning-Pocket/releases/download/v1.1/PlanningPocket-1.1.apk)
+[Download Planning Pocket 1.0 for Android](https://github.com/devbybappi/Planning-Pocket/releases/download/v1.0-local/PlanningPocket-1.0-local.apk)
+
+This is the first login-free edition (Android build 3). If you use the earlier 1.0 or 1.1, export a JSON backup for each account you want to keep before updating. Leave your preferred verified account signed in and choose **Update** when installing.
 
 Open the APK on a phone running Android 7.0 or newer. If prompted, allow installation from the browser or file manager you used to open it.
 
@@ -19,14 +21,15 @@ Open the APK on a phone running Android 7.0 or newer. If prompted, allow install
 | Planning | Track savings goals, write notes, and schedule one-time or recurring reminders. Goal contributions set aside available money in the selected currency. |
 | Backups | Export transactions to CSV, or use JSON to back up and restore local records. |
 
-The interface supports English and Bangla, with light, dark, and system appearance settings. Firebase handles sign-in. Room stores financial records locally on the device, separately for each verified account.
+The interface supports English and Bangla, with light, dark, and system appearance settings. You can skip the introduction and use every feature without an account. Tap the profile icon on Home or open More to add or clear an optional name and email. Room stores records on this device. Anyone who can open the app on your unlocked phone can see them. Export a JSON backup before uninstalling.
+
+On upgrade, the app keeps the previously active verified profile if its session was approved. Otherwise it starts with a separate local store. Other accounts remain on disk and are not combined or selectable.
 
 ## Run locally
 
 1. Open the project in Android Studio with Android SDK 37 installed.
-2. In your Firebase project, register the Android package `com.bappi.planningpocket`. Enable the Email/Password and Google sign-in providers. For Google sign-in, register the SHA-1 fingerprint of the certificate used to sign your build.
-3. Download the resulting Android client configuration to `app/google-services.json`.
-4. Sync Gradle and run the app on Android 7.0 (API 24) or newer. Use a device with Google Play services for Google sign-in.
+2. Place the original Android client configuration in `app/google-services.json` for the legacy session migration. The app does not require login providers to be enabled for local use.
+3. Sync Gradle and run on Android 7.0 (API 24) or newer.
 
 ## Build and test
 
@@ -38,4 +41,4 @@ From the project root on Windows:
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. On macOS or Linux, use `./gradlew`.
 
-The app uses Kotlin, Jetpack Compose, Room, and Firebase Authentication. The [classroom demo guide](SUBMISSION.md) includes a walkthrough and the results of the device checks.
+The app uses Kotlin, Jetpack Compose and Room. Firebase Authentication is retained for one-time migration of an existing session.

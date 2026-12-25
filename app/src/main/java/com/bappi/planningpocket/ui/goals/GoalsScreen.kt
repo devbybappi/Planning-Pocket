@@ -1,5 +1,6 @@
 package com.bappi.planningpocket.ui.goals
 
+import com.bappi.planningpocket.ui.theme.animatedProgress
 import android.app.DatePickerDialog
 import android.text.format.DateUtils
 import androidx.compose.foundation.BorderStroke
@@ -87,7 +88,8 @@ internal fun GoalsScreen(createRequested: Boolean, onCreateHandled: () -> Unit, 
                         Text(stringResource(R.string.goal_target, money(goal.targetAmountMinor, goal.currencyCode)), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.End)
                     }
                     val ratio = goal.currentAmountMinor.toDouble() / goal.targetAmountMinor
-                    LinearProgressIndicator(progress = { ratio.toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp), color = color, trackColor = color.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {})
+                    val progressState = animatedProgress(ratio.toFloat())
+                    LinearProgressIndicator(progress = { progressState.value }, modifier = Modifier.fillMaxWidth().height(8.dp), color = color, trackColor = color.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {})
                     Text(NumberFormat.getPercentInstance(locale).apply { roundingMode = java.math.RoundingMode.HALF_UP }.format(ratio), style = MaterialTheme.typography.labelSmall, modifier = Modifier.align(Alignment.End), color = color)
                     goal.targetDate?.let { Text(DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR), style = MaterialTheme.typography.bodySmall) }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {

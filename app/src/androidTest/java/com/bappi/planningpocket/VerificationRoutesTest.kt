@@ -15,28 +15,26 @@ import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class VerificationRoutesTest {
-    @Test fun protectedScreensAreAbsentUntilTheSessionIsVerified() {
-        for (verified in listOf(false, true)) {
-            ActivityScenario.launch(MainActivity::class.java).use { activity ->
-                val ready = CountDownLatch(1)
-                var routes = emptySet<String>()
-                activity.onActivity { host ->
-                    host.setContent {
-                        val controller = rememberNavController()
-                        PlanningPocketNavHost(verifiedSession = verified, navController = controller)
-                        SideEffect {
-                            routes = controller.graph.mapNotNull { it.route }.toSet()
-                            ready.countDown()
-                        }
+    @Test fun localRoutesAreAvailableWithoutAnAccount() {
+        ActivityScenario.launch(MainActivity::class.java).use { activity ->
+            val ready = CountDownLatch(1)
+            var routes = emptySet<String>()
+            activity.onActivity { host ->
+                host.setContent {
+                    val controller = rememberNavController()
+                    PlanningPocketNavHost(navController = controller)
+                    SideEffect {
+                        routes = controller.graph.mapNotNull { it.route }.toSet()
+                        ready.countDown()
                     }
                 }
-                assertTrue(ready.await(20, TimeUnit.SECONDS))
-                for (route in listOf(Routes.HOME, Routes.TRANSACTION_HISTORY, Routes.ADD_TRANSACTION,
-                    Routes.EDIT_TRANSACTION, Routes.TRANSACTION_DETAIL)) {
-                    assertEquals(route, verified, routes.any { it.substringBefore('/') == route })
-                }
-                assertEquals(!verified, Routes.VERIFY_EMAIL in routes)
             }
+            assertTrue(ready.await(20, TimeUnit.SECONDS))
+            for (route in listOf(Routes.HOME, Routes.TRANSACTION_HISTORY, Routes.ADD_TRANSACTION,
+                Routes.EDIT_TRANSACTION, Routes.TRANSACTION_DETAIL)) {
+                assertTrue(route, routes.any { it.substringBefore('/') == route })
+            }
+            assertTrue(routes.none { it in setOf("auth", "verify_email", "forgot_password") })
         }
     }
 }

@@ -159,4 +159,6 @@
     <string name="monthly_limit_title">Monthly budget exceeded</string>
     <string name="monthly_limit_message">Expense saved. You are %1$s over your monthly budget.</string>
     <string name="goal_reserved_total">Set aside for goals: %1$s</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_optional">Both fields are optional. Your details stay on this device. Clear a field and save to remove it.</string>
 </resources>

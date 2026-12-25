@@ -1,6 +1,8 @@
 package com.bappi.planningpocket.ui.settings
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -11,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,7 +41,8 @@ internal fun SettingsScreen(onHistory: () -> Unit, export: ExportViewModel = vie
         return
     }
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
+    var editProfile by rememberSaveable { mutableStateOf(false) }
+    if (editProfile) ProfileDialog(onDismiss = { editProfile = false })
     val settings = (context.applicationContext as PlanningPocketApp).container.settings
     val appearance by settings.appearance.collectAsState()
     val currency by settings.currency.collectAsState()
@@ -58,15 +60,10 @@ internal fun SettingsScreen(onHistory: () -> Unit, export: ExportViewModel = vie
     LazyColumn(contentPadding = PaddingValues(16.dp, 24.dp, 16.dp, 32.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { Text(stringResource(R.string.nav_more), style = MaterialTheme.typography.headlineLarge) }
         item {
-            Column {
-                Text(com.bappi.planningpocket.data.auth.AuthProvider.repository.currentUser?.email.orEmpty())
-                TextButton(onClick = {
-                    scope.launch {
-                        try { androidx.credentials.CredentialManager.create(context).clearCredentialState(androidx.credentials.ClearCredentialStateRequest()) }
-                        catch (_: androidx.credentials.exceptions.ClearCredentialException) { }
-                        finally { com.bappi.planningpocket.data.auth.AuthProvider.repository.signOut() }
-                    }
-                }) { Text(stringResource(R.string.account_sign_out)) }
+            val profile by settings.profile.collectAsState()
+            OutlinedButton(onClick = { editProfile = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(profile.name.ifBlank { stringResource(R.string.profile_edit) }, Modifier.weight(1f))
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward, stringResource(R.string.profile_edit))
             }
         }
         item {
@@ -156,3 +153,39 @@ private fun SingleChoiceSegment(selected: Boolean, label: String, onClick: () ->
     }
 }
 
+
+@Composable
+internal fun ProfileDialog(onDismiss: () -> Unit) {
+    val settings = (LocalContext.current.applicationContext as PlanningPocketApp).container.settings
+    val profile by settings.profile.collectAsState()
+    var name by rememberSaveable { mutableStateOf(profile.name) }
+    var email by rememberSaveable { mutableStateOf(profile.email) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.profile_edit)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.profile_optional))
+                OutlinedTextField(
+                    value = name, onValueChange = { if (it.length <= 60) name = it },
+                    singleLine = true, label = { Text(stringResource(R.string.auth_name)) },
+                )
+                OutlinedTextField(
+                    value = email, onValueChange = { if (it.length <= 254) email = it },
+                    singleLine = true, label = { Text(stringResource(R.string.auth_email)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Email,
+                    ),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { settings.setProfile(name, email); onDismiss() }) {
+                Text(stringResource(R.string.budget_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.transaction_cancel)) }
+        },
+    )
+}

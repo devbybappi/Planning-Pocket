@@ -1,6 +1,8 @@
 package com.bappi.planningpocket.ui.onboarding
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.lerp
+import kotlin.math.abs
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +29,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -124,17 +125,16 @@ fun OnboardingScreen(
             horizontalArrangement = Arrangement.Center,
         ) {
             onboardingPages.indices.forEach { index ->
-                val isActive = pagerState.currentPage == index
-                val width by animateDpAsState(targetValue = if (isActive) 32.dp else 8.dp, label = "dotWidth")
+                val distance = abs(pagerState.currentPage + pagerState.currentPageOffsetFraction - index)
+                val weight = (1f - distance).coerceIn(0f, 1f)
                 Box(
                     modifier = Modifier
                         .padding(horizontal = 4.dp)
                         .height(8.dp)
-                        .width(width)
+                        .width(8.dp + 24.dp * weight)
                         .clip(CircleShape)
                         .background(
-                            if (isActive) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.surfaceVariant
+                            lerp(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.primary, weight)
                         ),
                 )
             }
@@ -143,12 +143,13 @@ fun OnboardingScreen(
         // Next / Get Started button
         Button(
             onClick = {
+                if (pagerState.isScrollInProgress) return@Button
                 val isLastPage = pagerState.currentPage == onboardingPages.lastIndex
                 if (isLastPage) {
                     onFinished()
                 } else {
                     scope.launch {
-                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                        pagerState.animateScrollToPage(pagerState.currentPage + 1, animationSpec = tween(340))
                     }
                 }
             },

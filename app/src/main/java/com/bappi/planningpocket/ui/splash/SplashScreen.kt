@@ -31,27 +31,12 @@ import com.bappi.planningpocket.R
 import com.bappi.planningpocket.ui.theme.PlanningPocketTheme
 import kotlinx.coroutines.delay
 
-// ---------------------------------------------------------------------------
-// Matches stitch_planning_pocket_ui_design_system/splash_screen/code.html:
-//   - Logo: 128dp square (matches web's w-32/h-32), 28dp rounded corners,
-//     soft shadow, scale+fade in over 1000ms.
-//   - Title: "Planning Pocket" in headline-lg-mobile, primary teal, fades+
-//     slides up starting at 300ms.
-//   - Tagline: "Plan better. Spend smarter." in body-lg, on-surface-variant,
-//     fades+slides up starting at 500ms.
-//   - Background: flat surface color (#F8F9FA), no gradient.
-//
-// Navigation: after SPLASH_DURATION_MS, calls onSplashFinished(). The caller
-// (NavHost) decides where that goes — onboarding for first launch, Home
-// dashboard otherwise. This screen has no navigation logic of its own.
-// ---------------------------------------------------------------------------
-
-private const val SPLASH_DURATION_MS = 1800L
-private const val LOGO_ANIM_DURATION_MS = 1000
-private const val TITLE_ANIM_DELAY_MS = 300
-private const val TITLE_ANIM_DURATION_MS = 800
-private const val TAGLINE_ANIM_DELAY_MS = 500
-private const val TAGLINE_ANIM_DURATION_MS = 800
+private const val SPLASH_DURATION_MS = 1050L
+private const val LOGO_ANIM_DURATION_MS = 550
+private const val TITLE_ANIM_DELAY_MS = 120
+private const val TITLE_ANIM_DURATION_MS = 480
+private const val TAGLINE_ANIM_DELAY_MS = 225
+private const val TAGLINE_ANIM_DURATION_MS = 450
 
 @Composable
 fun SplashScreen(
@@ -119,8 +104,6 @@ fun SplashScreen(
                     shadowElevation = 4.dp,
                 ) {
                     Image(
-                        // Drop the exported app icon PNG into res/drawable as
-                        // ic_app_logo.png (or .webp) — see note at bottom of file.
                         painter = painterResource(id = R.drawable.ic_app_logo),
                         contentDescription = "Planning Pocket App Logo",
                         modifier = Modifier.padding(20.dp),
@@ -158,15 +141,3 @@ fun SplashScreen(
         }
     }
 }
-
-// ---------------------------------------------------------------------------
-// Asset note: the design's app icon (wallet + growth-arrow mark) needs two
-// things added to the project before this screen compiles/renders correctly:
-//   1. app/src/main/res/drawable/ic_app_logo.png — the icon artwork itself,
-//      used inside the splash screen's logo card above.
-//   2. Adaptive launcher icon (res/mipmap-anydpi-v26/ic_launcher.xml + the
-//      foreground/background layers) — this is the icon Android shows on the
-//      home screen/app drawer, separate from #1. Use Android Studio's
-//      Image Asset Studio (right-click res > New > Image Asset) fed with the
-//      same artwork to generate all the mipmap densities automatically.
-// ---------------------------------------------------------------------------

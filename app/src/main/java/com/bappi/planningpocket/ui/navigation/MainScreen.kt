@@ -1,7 +1,11 @@
 package com.bappi.planningpocket.ui.navigation
 
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,13 +77,31 @@ internal fun MainScreen(onAddTransaction: (TransactionType) -> Unit, onTransacti
             )
         },
         floatingActionButton = {
-            if (selectedTab != MainTab.MORE) FloatingActionButton(
-                onClick = { when (selectedTab) { MainTab.GOALS -> createGoal = true; MainTab.NOTES -> createNote = true; else -> quickAddOpen = true } },
-                shape = if (selectedTab == MainTab.GOALS) androidx.compose.foundation.shape.CircleShape else MaterialTheme.shapes.medium,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+            AnimatedVisibility(
+                visible = selectedTab != MainTab.MORE,
+                enter = fadeIn(tween(160)) + scaleIn(tween(200), initialScale = 0.84f),
+                exit = fadeOut(tween(120)) + scaleOut(tween(140), targetScale = 0.84f),
             ) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(when (selectedTab) { MainTab.GOALS -> R.string.goal_create; MainTab.NOTES -> R.string.note_create; else -> R.string.add_transaction }))
+                FloatingActionButton(
+                    onClick = {
+                        when (selectedTab) {
+                            MainTab.GOALS -> createGoal = true
+                            MainTab.NOTES -> createNote = true
+                            MainTab.MORE -> Unit
+                            else -> quickAddOpen = true
+                        }
+                    },
+                    shape = if (selectedTab == MainTab.GOALS) androidx.compose.foundation.shape.CircleShape else MaterialTheme.shapes.medium,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ) {
+                    val action = when (selectedTab) {
+                        MainTab.GOALS -> R.string.goal_create
+                        MainTab.NOTES -> R.string.note_create
+                        else -> R.string.add_transaction
+                    }
+                    Icon(Icons.Filled.Add, contentDescription = stringResource(action))
+                }
             }
         },
     ) { padding ->
@@ -87,8 +109,8 @@ internal fun MainScreen(onAddTransaction: (TransactionType) -> Unit, onTransacti
             navController = tabController,
             startDestination = MainTab.HOME.route,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(),
-            enterTransition = { EnterTransition.None },
-            exitTransition = { ExitTransition.None },
+            enterTransition = { fadeIn(tween(210)) },
+            exitTransition = { fadeOut(tween(130)) },
         ) {
             MainTab.entries.forEach { tab ->
                 composable(tab.route) {

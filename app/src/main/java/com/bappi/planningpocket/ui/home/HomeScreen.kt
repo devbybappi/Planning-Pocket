@@ -1,5 +1,6 @@
 package com.bappi.planningpocket.ui.home
 
+import com.bappi.planningpocket.ui.theme.animatedProgress
 import android.text.format.DateUtils
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -60,7 +61,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bappi.planningpocket.R
-import com.bappi.planningpocket.data.auth.AuthProvider
+import androidx.compose.material3.IconButton
+import com.bappi.planningpocket.ui.settings.ProfileDialog
 import com.bappi.planningpocket.data.local.entity.TransactionType
 import com.bappi.planningpocket.data.local.entity.TransactionWithCategory
 import com.bappi.planningpocket.domain.money.Money
@@ -77,7 +79,10 @@ internal fun HomeScreen(onHistoryClick: () -> Unit, onTransactionClick: (String)
     val summary by viewModel.summary.collectAsState()
     val recent by viewModel.recent.collectAsState()
     val matchingSummary = summary?.takeIf { it.balance.currencyCode == currency }
-    val name = AuthProvider.repository.currentUser?.name.orEmpty()
+    val profile by viewModel.profile.collectAsState()
+    val name = profile.name
+    var editProfile by rememberSaveable { mutableStateOf(false) }
+    if (editProfile) ProfileDialog(onDismiss = { editProfile = false })
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -114,12 +119,14 @@ internal fun HomeScreen(onHistoryClick: () -> Unit, onTransactionClick: (String)
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Icon(
-                    imageVector = Icons.Outlined.AccountCircle,
-                    contentDescription = null,
-                    modifier = Modifier.size(40.dp),
-                    tint = MaterialTheme.colorScheme.primary,
-                )
+                IconButton(onClick = { editProfile = true }) {
+                    Icon(
+                        imageVector = Icons.Outlined.AccountCircle,
+                        contentDescription = stringResource(R.string.profile_edit),
+                        modifier = Modifier.size(40.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
         item {
@@ -217,8 +224,9 @@ private fun BalanceCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.End),
             )
+            val progressState = animatedProgress(progress)
             LinearProgressIndicator(
-                progress = { progress.coerceIn(0f, 1f) },
+                progress = { progressState.value },
                 modifier = Modifier.fillMaxWidth(),
                 color = if (progress > 1f) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )

@@ -30,6 +30,33 @@ class PlanningPocketFlowTest {
     private var stage = "launch"
 
     @Test
+    fun localProfileCanBeAddedAndClearedWithoutLogin() {
+        val settings = app.container.settings
+        val original = settings.profile.value
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                val first = awaitNode("onboarding or Home") {
+                    it.text?.toString() in listOf("Skip", text(R.string.home_overview))
+                }
+                if (first.text?.toString() == "Skip") click(first)
+                awaitText(R.string.home_overview)
+                for (name in listOf("TestUser", "")) {
+                    click(awaitTab(R.string.profile_edit))
+                    awaitText(R.string.profile_optional)
+                    setText(awaitNode("name field") { it.isEditable }, name)
+                    click(awaitText(R.string.budget_save))
+                    awaitText(R.string.home_overview)
+                    instrumentation.uiAutomation.waitForIdle(500, 5000)
+                    assertEquals(name, settings.profile.value.name)
+                    if (name.isNotEmpty()) awaitNode("personal greeting") { it.text?.contains(name) == true }
+                }
+            }
+        } finally {
+            settings.setProfile(original.name, original.email)
+        }
+    }
+
+    @Test
     fun navigationAndTransactionFormsUseTheSeededRoomDatabase() {
         val expectedCategories = DefaultCategories.build(0).map { it.id }.toSet()
         val defaults = runBlocking {
@@ -43,13 +70,10 @@ class PlanningPocketFlowTest {
 
         ActivityScenario.launch(MainActivity::class.java).use {
             try {
-            val firstScreen = awaitNode("onboarding or sign-in") { node ->
-                node.text?.toString() in listOf("Skip", text(R.string.auth_continue_google), text(R.string.home_overview))
+            val firstScreen = awaitNode("onboarding or Home") { node ->
+                node.text?.toString() in listOf("Skip", text(R.string.home_overview))
             }
             if (firstScreen.text?.toString() == "Skip") click(firstScreen)
-            if (firstScreen.text?.toString() != text(R.string.home_overview)) {
-                click(awaitText(R.string.auth_continue_google))
-            }
             awaitText(R.string.home_overview)
 
             val tabs = listOf(

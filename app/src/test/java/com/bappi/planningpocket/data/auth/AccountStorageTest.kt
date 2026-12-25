@@ -14,6 +14,17 @@ class AccountStorageTest {
         assertTrue(first.preferencesName.matches(Regex("account_settings_[a-f0-9]{64}")))
     }
 
+    @Test fun onlyAnActiveVerifiedSessionCanBecomeTheLocalStore() {
+        val local = AccountStorage.signedOut
+        val previous = AccountStorage.forUser("owner")
+        assertEquals(local, AccountStorage.upgradeStore(null, false, false, null))
+        assertEquals(local, AccountStorage.upgradeStore("owner", false, false, null))
+        assertEquals(local, AccountStorage.upgradeStore("owner", true, true, null))
+        assertEquals(local, AccountStorage.upgradeStore("owner", true, true, "different"))
+        assertEquals(previous, AccountStorage.upgradeStore("owner", true, true, "owner"))
+        assertEquals(previous, AccountStorage.upgradeStore("owner", true, false, null))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun missingIdentityCannotSelectAnAccountStore() {
         AccountStorage.forUser(" ")
